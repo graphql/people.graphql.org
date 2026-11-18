@@ -45,7 +45,7 @@ The workflow in `.github/workflows/deploy-pages.yml` builds and checks the site 
 - `/stars/`: all Stars, with annual directories at `/stars/<year>/`, a page for each card at `/stars/<year>/cards/<github-username>/` and background at `/stars/about/`.
 - `/wg/`: working-group participants and the TSC, with directories for each group and `/wg/tsc/` for current and emeritus TSC members.
 - `/ambassadors/`: current and emeritus ambassadors.
-- `/speakers/`: GraphQLConf speakers, with event directories at `/speakers/graphqlconf-<year>/`.
+- `/speakers/`: GraphQLConf and GraphQL Day speakers, with event directories at `/speakers/graphqlconf-<year>/` and `/speakers/graphqlday-<city>-<year>/`.
 - `/profiles/<slug>/`: a person's participation, stories, talks and available Stars cards.
 
 Directories share search, navigation and grid/list views. Article view is available where there are stories and is the default for `/stories/`. Use `?view=list` or `?view=article` to link to a view; explicit grid/list choices carry across category links. Search covers names, usernames, locations, organizations, participation labels and story titles. Counts represent people, not appearances.
@@ -64,6 +64,7 @@ The directory builder combines these identities with:
 | `src/content/tsc/members.json`         | TSC membership and terms                        |
 | `src/content/ambassadors/members.json` | Ambassador cohorts and profiles                 |
 | `src/content/talks/graphqlconf/`       | Conference speakers, aliases and schedules      |
+| `src/content/talks/graphqlday-<city>/` | City schedules with canonical speaker slugs     |
 
 It creates new person records, preserves existing curated identity fields, fills missing location/organization fields and updates source IDs. Only people represented in these sources appear in directories.
 
@@ -114,7 +115,11 @@ Articles include LinkedIn and Bluesky sharing links and a copy-link button benea
 
 Place optional Stars contribution cards at `public/stars/<year>/<github-username>.png`. Each card gets its own page at `/stars/<year>/cards/<github-username>/`, and profiles show cards only for the matching year. Historical Stars `tsc` flags describe that class, not the current TSC roster.
 
-Conference imports exclude cancelled events and events without speakers. Talks display video embeds only when a supported YouTube URL is available.
+Conference imports exclude cancelled events and events without speakers. Speaker profiles show the talk video when a supported YouTube URL is available and otherwise display the published description, if supplied.
+
+GraphQL Day appearances share a profile entry when their titles, speaker slugs and published descriptions match. Matching ignores speaker order, whitespace and typographic quotation marks. Each city keeps its own schedule ID and profile anchor.
+
+For known repeats with different wording, edit `src/data/graphqlday-talk-aliases.json`. Map each alternate appearance ID (`graphqlday-<city>-<year>-<session-id>`) directly to the preferred appearance ID. The profile uses the preferred session’s title, description and schedule URL, and includes the event links from both automatic groups.
 
 ## Where to make changes
 

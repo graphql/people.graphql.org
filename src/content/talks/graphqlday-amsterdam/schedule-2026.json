@@ -1,0 +1,73 @@
+{
+  "name": "GraphQL Day Amsterdam",
+  "url": "https://graphql.org/day/2026/amsterdam/",
+  "sessions": [
+    {
+      "id": "80952503-07dd-4e31-acaf-b9e400f55126",
+      "name": "18 things \"everyone knows\" about GraphQL vs REST",
+      "event_start": "2026-06-10T09:30:00+02:00",
+      "event_end": "2026-06-10T09:55:00+02:00",
+      "speakers": [
+        "jensneuse"
+      ],
+      "venue": "Zonzij",
+      "description": "Living in the GraphQL bubble for the last few years, I've watched the ecosystem grow up in a way that's hard to appreciate from the outside. The spec, the tooling, the vendors, the federation story, all visibly stronger than just two years ago. GraphQL was never bad, It was misunderstood, overhyped and overused. Fast forward to today, the dust has settled. Enterprises are on the slope of enlightenment, yet the people who pick the query language still have to handle pushback: \"\"GraphQL breaks caching!,\"\" \"\"it has the N+1 problem,\"\" \"\"OpenAPI is much simpler.\"\" Almost all of that pushback is grounded in views that were already outdated when first written down.\n\nI traced 18 of the most repeated GraphQL vs REST claims back to their primary sources: papers, RFCs, doc pages, security reports. Only three survived cleanly. This talk sends you home able to articulate GraphQL's real strengths, and its honest trade-offs, with receipts. We'll close on where GraphQL's value is growing fastest: as an abstraction layer for LLMs and agents, where a single typed graph is a far simpler surface to integrate against than hundreds of REST API endpoints."
+    },
+    {
+      "id": "2a24223a-16d0-40fa-821b-b91c491ff9a6",
+      "name": "Fragments worth sharing",
+      "event_start": "2026-06-10T09:55:00+02:00",
+      "event_end": "2026-06-10T10:20:00+02:00",
+      "speakers": [
+        "pascalsenn",
+        "martinbonnin"
+      ],
+      "venue": "Zonzij",
+      "description": "GraphQLConf is just over and so many things happened! There's too much good stuff to keep to ourselves.\n\nIn this talk, we'll piece together the fragments that matter most: the RFCs shaping the future of the spec, the proposals up for discussion, and the grants funding the work. Whether you missed the conference or just want a curated recap, you'll leave with a clear picture of where GraphQL is heading — and concrete ways to get involved, no matter how much time you have to give."
+    },
+    {
+      "id": "9fe789cb-67b5-4aae-ace4-943ab8f46a43",
+      "name": "Teaching LLMs to Understand GraphQL with Schema-Aware Embeddings",
+      "event_start": "2026-06-10T10:45:00+02:00",
+      "event_end": "2026-06-10T11:10:00+02:00",
+      "speakers": [
+        "thorekoritzius"
+      ],
+      "venue": "Zonzij",
+      "description": "As AI assistants and MCP-style tools increasingly sit in front of GraphQL APIs, embeddings have become critical for fuzzy schema search, field retrieval, and natural-language-to-query systems. Yet most teams rely on general-purpose embedding models that were not specifically designed to understand GraphQL type systems, relationships, or naming patterns.\n\nThis talk shares practical experience building schema-aware embedding pipelines with off-the-shelf and fine-tuned models while exploring how far preprocessing, chunking, and schema structuring can take you before custom training is needed. We’ll discuss evaluation methods, common failure modes like field confusion and hallucinated types, and the tradeoffs between large hosted models and compact, GraphQL-focused embeddings that can run with lightweight CPU inference. The goal is to give GraphQL platform teams concrete, production-ready guidelines for choosing, adapting, and shipping embeddings that actually understand their schemas."
+    },
+    {
+      "id": "50beb1a7-7a3f-4dad-a760-a00ad96233e1",
+      "name": "GraphQL with AWS AppSync - Building a Product API at HEMA",
+      "event_start": "2026-06-10T11:10:00+02:00",
+      "event_end": "2026-06-10T11:35:00+02:00",
+      "speakers": [
+        "ivan-jancic"
+      ],
+      "venue": "Zonzij",
+      "description": "I will talk about \"pioneer phase\" of GraphQL adoption at HEMA and using AWS AppSync for the composable commerce migration, where I will share the raw and honest lessons learned when introducing a new tech stack to a 100-year-old Dutch icon."
+    },
+    {
+      "id": "a47f5fdb-9faa-40f6-9e7b-7f5a5c531b22",
+      "name": "GraphQL Mocking at Scale",
+      "event_start": "2026-06-10T11:35:00+02:00",
+      "event_end": "2026-06-10T12:00:00+02:00",
+      "speakers": [
+        "cernst11"
+      ],
+      "venue": "Zonzij",
+      "description": "With thousands of developers acting as both consumers and producers on the Graph, friction is inevitable, often stifling development velocity. At Booking.com, we addressed this challenge by leveraging mocks throughout every stage of the software development lifecycle, from ideation to production. By building solutions that facilitate these stages, we successfully decoupled frontend and backend workflows, empowering teams to move at their own pace."
+    },
+    {
+      "id": "02d9d427-d1ff-4f78-8d8c-243565d0f1cd",
+      "name": "Closing the Loop: How GraphQL Gives Coding Agents Eyes on What Actually Matters",
+      "event_start": "2026-06-10T12:00:00+02:00",
+      "event_end": "2026-06-10T12:25:00+02:00",
+      "speakers": [
+        "michaelstaib"
+      ],
+      "venue": "Zonzij",
+      "description": "Coding agents are reshaping how we build software. Implementing features, refactoring systems, and shipping changes at a pace unthinkable 6 months ago. But to be successful with agents you need the right feedback loop. One that guides your agent to success, not into the spiral of death.\n\nAsk Claude to add a review system to your product API. Without knowing what's in use, it might reshape your types, move fields, and break your deployed clients because it is missing a crucial feedback loop of what's in use in your clients.\n\nGraphQL changes this. Every client operation explicitly declares the exact fields and types it needs. That gives you something rare: field-level usage data across your entire consumer base. Not endpoint hits, but actual demand, broken down to the individual field.\n\nWhen coding agents can access this data, they stop guessing. Evolve your schema grounded in reality, not assumptions.\n\nThis talk shows how GraphQL's inherent usage visibility and the rise of coding agents create a feedback loop that didn't exist before. And why it matters for anyone building APIs that need to evolve fast."
+    }
+  ]
+}

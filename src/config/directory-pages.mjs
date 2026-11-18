@@ -73,9 +73,9 @@ export const directoryPages = [
     title: "Taking the stage.",
     heading: { firstLine: "Taking", secondLine: "the stage." },
     description:
-      "Meet the GraphQLConf speakers sharing what they’ve built, what they’ve learned, and the questions they’re still working on.",
+      "Meet the GraphQLConf and GraphQL Day speakers sharing what they’ve built, what they’ve learned, and the questions they’re still working on.",
     action: {
-      label: "Explore GraphQLConf talks",
+      label: "Explore conference talks",
       href: "/speakers/?view=list",
     },
     parent: "",
@@ -114,12 +114,12 @@ export const workingGroupPage = ({ slug, name, description, action }) => ({
   parent: "wg",
   mode: "grid",
 });
-export const conferencePage = (year) => ({
-  slug: `speakers/graphqlconf-${year}`,
-  title: `GraphQLConf ${year}`,
-  heading: { firstLine: "GraphQLConf", secondLine: String(year) },
-  description: `Meet the speakers and explore talks from GraphQLConf ${year}.`,
-  action: action("Browse talks", `/speakers/graphqlconf-${year}/?view=list`),
+export const conferencePage = (conference, name, year) => ({
+  slug: `speakers/${conference}-${year}`,
+  title: `${name} ${year}`,
+  heading: { firstLine: name, secondLine: String(year) },
+  description: `Meet the speakers and explore talks from ${name} ${year}.`,
+  action: action("Browse talks", `/speakers/${conference}-${year}/?view=list`),
   parent: "speakers",
   mode: "grid",
 });

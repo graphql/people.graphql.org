@@ -4,5 +4,11 @@
   "organization": "Meta",
   "sourceIds": [
     "speaker:elenabukareva"
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/elena-bukareva/"
+    }
   ]
 }

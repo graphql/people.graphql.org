@@ -35,7 +35,17 @@ const projects = [
   ...new Set(appearances.flatMap((m) => m.maintainerProjects ?? [])),
 ];
 const articles = appearances.flatMap((m) => (m.article ? [m.article] : []));
-const talks = appearances.filter((m) => m.talk);
+const talkAppearances = appearances.flatMap(({ page, talk }) =>
+  talk ? [{ page, talk }] : [],
+);
+const talkGroups = Map.groupBy(talkAppearances, (appearance) =>
+  appearance.talk.groupId ?? appearance,
+);
+const talks = Array.from(talkGroups.values(), (events) => ({
+  events,
+  talk: events.find(({ talk }) => talk.id === talk.groupId)?.talk ?? events[0].talk,
+  videoId: events.find(({ talk }) => talk.videoId)?.talk.videoId,
+}));
 const interests = [...new Set(appearances.flatMap((m) => m.interests ?? []))];
 const bio = appearances.find((m) => m.about);
 const anchor = person.githubUsername ?? slug;
@@ -57,6 +67,7 @@ const profileLinks = [
   ...(person.githubUsername
     ? [{ label: "GitHub", url: `https://github.com/${person.githubUsername}` }]
     : []),
+  ...(person.links ?? []),
   ...links,
 ]
   .filter((link, index, all) => {
@@ -317,21 +328,37 @@ const profileLinks = [
     {talks.length > 0 && (
       <section class={styles.section} aria-labelledby="talks-title">
         <h2 id="talks-title">Talks & appearances</h2>
-        {talks.map((m) => (
-          <article id={`talk-${m.talk!.id}`} class={styles.talk}>
-            <a class={styles.event} href={`${hrefFor(m.page)}#${anchor}`}>
-              {pageFor(m.page).title} ↗
-            </a>
-            <h3>{m.talk!.title}</h3>
-            {m.talk!.videoId && (
+        {talks.map(({ events, talk, videoId }) => (
+          <article id={`talk-${talk.id}`} class={styles.talk}>
+            <div class={styles.talkEvents}>
+              {events.map((appearance) => (
+                <a
+                  id={appearance.talk.id !== talk.id ? `talk-${appearance.talk.id}` : undefined}
+                  class={styles.event}
+                  href={`${hrefFor(appearance.page)}#${anchor}`}
+                >
+                  {pageFor(appearance.page).title} ↗
+                </a>
+              ))}
+            </div>
+            <h3>
+              {talk.url ? (
+                <a href={talk.url} target="_blank" rel="noopener noreferrer">
+                  {talk.title}
+                </a>
+              ) : talk.title}
+            </h3>
+            {videoId ? (
               <iframe
-                src={`https://www.youtube-nocookie.com/embed/${m.talk!.videoId}`}
-                title={m.talk!.title}
+                src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+                title={talk.title}
                 loading="lazy"
                 allow="encrypted-media; picture-in-picture; fullscreen"
                 allowfullscreen
                 referrerpolicy="strict-origin-when-cross-origin"
               />
+            ) : talk.description && (
+              <p class={styles.talkDescription}>{talk.description}</p>
             )}
           </article>
         ))}

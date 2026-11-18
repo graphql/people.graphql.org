@@ -298,6 +298,29 @@ for (const s of speakerData.speakers) {
       });
   }
 }
+function talkMedia({ video_stream, description }) {
+  if (video_stream) {
+    try {
+      const url = new URL(video_stream);
+      let videoId;
+      if (["www.youtube.com", "youtube.com"].includes(url.hostname))
+        videoId = url.searchParams.get("v");
+      else if (url.hostname === "youtu.be") videoId = url.pathname.slice(1);
+      if (videoId && /^[\w-]{11}$/.test(videoId)) return { videoId };
+    } catch {
+      // A malformed video link can still have a usable abstract.
+    }
+  }
+  // GraphQLConf abstracts combine plain text with inline emphasis and HTML lists.
+  const text = description
+    ?.replace(/<li>/gi, "\n• ")
+    .replace(/<\/(?:ul|ol|p)>/gi, "\n\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/?(?:li|ul|ol|p|strong|b|em|i)>/gi, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return text ? { description: text } : {};
+}
 for (const file of (
   await readdir(path.join(root, "src/content/talks/graphqlconf"))
 )
@@ -305,10 +328,11 @@ for (const file of (
   .sort()
   .reverse()) {
   const year = file.match(/\d{4}/)[0];
-  const page = `speakers/graphqlconf-${year}`;
-  pages.push(conferencePage(year));
+  const page = conferencePage("graphqlconf", "GraphQLConf", year);
+  pages.push(page);
   for (const event of await read(`src/content/talks/graphqlconf/${file}`)) {
     if (event.active === "N" || /^\s*cancel(?:led|ed)\b/i.test(event.name)) continue;
+    const media = talkMedia(event);
     for (const speaker of event.speakers ?? []) {
       const username = aliases.get(speaker.username) ?? speaker.username;
       const id =
@@ -318,16 +342,8 @@ for (const file of (
           org: speaker.company,
           sourceId: `speaker:${username}`,
         }));
-      const raw = event.video_stream ?? "";
-      let videoId;
-      try {
-        const u = new URL(raw);
-        if (["www.youtube.com", "youtube.com"].includes(u.hostname))
-          videoId = u.searchParams.get("v");
-        else if (u.hostname === "youtu.be") videoId = u.pathname.slice(1);
-      } catch {}
-      join(id, page, {
-        label: `GraphQLConf ${year}`,
+      join(id, page.slug, {
+        label: page.title,
         ...(speakerBios.get(username) ?? {}),
         ...(speakerLinks.get(username)?.length
           ? { links: speakerLinks.get(username) }
@@ -335,12 +351,82 @@ for (const file of (
         talk: {
           title: talkTitle(event.name, event.speakers),
           id: event.id,
-          ...(videoId && /^[\w-]{11}$/.test(videoId) ? { videoId } : {}),
+          ...media,
         },
       });
     }
   }
 }
+const talksDir = "src/content/talks";
+const graphQLDayTalkIds = new Map();
+const groupByAppearance = new Map();
+const comparableText = (value) => value.normalize("NFC")
+  .replace(/[‘’]/g, "'")
+  .replace(/[“”]/g, '"')
+  .replace(/\s+/g, " ")
+  .trim();
+
+function graphQLDayGroupId(session, appearanceId) {
+  const description = comparableText(session.description ?? "");
+  if (!description) return appearanceId;
+  const key = JSON.stringify([
+    comparableText(session.name),
+    [...session.speakers].sort(),
+    description,
+  ]);
+  if (!graphQLDayTalkIds.has(key)) graphQLDayTalkIds.set(key, appearanceId);
+  return graphQLDayTalkIds.get(key);
+}
+
+for (const conference of (await readdir(path.join(root, talksDir))).sort()) {
+  if (!conference.startsWith("graphqlday-")) continue;
+  const folder = `${talksDir}/${conference}`;
+  for (const file of (await readdir(path.join(root, folder))).sort().reverse()) {
+    const year = file.match(/^schedule-(\d{4})\.json$/)?.[1];
+    if (!year) continue;
+    const schedule = await read(`${folder}/${file}`);
+    const page = conferencePage(conference, schedule.name, year);
+    pages.push(page);
+    for (const session of schedule.sessions) {
+      const media = talkMedia(session);
+      // Keep city-specific IDs for source URLs and incoming profile links.
+      const id = `${conference}-${year}-${session.id}`;
+      const groupId = graphQLDayGroupId(session, id);
+      groupByAppearance.set(id, groupId);
+      for (const person of session.speakers) {
+        if (!people.has(person))
+          throw new Error(`Unknown speaker "${person}" in ${folder}/${file}`);
+        join(person, page.slug, {
+          label: page.title,
+          talk: {
+            title: session.name,
+            id,
+            groupId,
+            url: new URL(`talks/${session.id}/`, schedule.url).href,
+            ...media,
+          },
+        });
+      }
+    }
+  }
+}
+// Apply editorial choices to complete automatic groups, regardless of import order.
+const talkAliases = await read("src/data/graphqlday-talk-aliases.json");
+const preferredByGroup = new Map();
+for (const [alternate, preferred] of Object.entries(talkAliases)) {
+  for (const id of [alternate, preferred]) {
+    const group = groupByAppearance.get(id);
+    if (!group) throw new Error(`Unknown GraphQL Day appearance in talk aliases: ${id}`);
+    if (preferredByGroup.has(group) && preferredByGroup.get(group) !== preferred)
+      throw new Error(`Conflicting preferred appearances for GraphQL Day talk: ${id}`);
+    preferredByGroup.set(group, preferred);
+  }
+}
+for (const { talk } of memberships) {
+  const preferred = preferredByGroup.get(talk?.groupId);
+  if (preferred) talk.groupId = preferred;
+}
+
 // Only people represented in the imported sources appear in directories.
 const used = new Set(memberships.map((m) => m.person));
 for (const [slug, person] of [...people].sort(([a], [b]) =>

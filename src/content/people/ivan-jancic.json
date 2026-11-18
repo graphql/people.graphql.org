@@ -1,0 +1,14 @@
+{
+  "name": "Ivan Jančić",
+  "avatarUrl": "/avatars/ivan-jancic.png",
+  "organization": "Brighting",
+  "sourceIds": [
+    "graphqlday:ivan-jancic"
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/ivan-jan%C4%8Di%C4%87/"
+    }
+  ]
+}

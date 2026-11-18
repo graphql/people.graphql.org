@@ -29,6 +29,14 @@
   color: var(--pink);
   font-size: var(--text-small);
 }
+.talkEvents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.talkEvents a[id] {
+  scroll-margin-top: 24px;
+}
 .location {
   margin: 14px 0 0;
   color: var(--muted);
@@ -120,9 +128,14 @@
 .talk h3 {
   text-wrap: wrap;
 }
-.story p {
+.story p,
+.talkDescription {
   color: var(--muted);
   line-height: 1.7;
+}
+.talkDescription {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .story span {
   color: var(--pink);

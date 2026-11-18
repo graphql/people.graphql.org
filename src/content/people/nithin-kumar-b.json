@@ -1,0 +1,22 @@
+{
+  "name": "Nithin Kumar B",
+  "avatarUrl": "/avatars/nithin-kumar-b.png",
+  "organization": "WunderGraph",
+  "sourceIds": [
+    "graphqlday:nithin-kumar-b"
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/nithinkumarb/"
+    },
+    {
+      "label": "Twitter",
+      "url": "https://twitter.com/_thisisnithin"
+    },
+    {
+      "label": "Website",
+      "url": "https://wundergraph.com/"
+    }
+  ]
+}

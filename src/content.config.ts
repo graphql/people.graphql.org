@@ -76,6 +76,7 @@ const people = defineCollection({
       .optional(),
     location: z.string().optional(),
     organization: z.string().optional(),
+    links: z.array(z.object({ label: z.string(), url: z.httpUrl() })).optional(),
     sourceIds: z.array(z.string().min(1)),
   }),
 });

@@ -7,5 +7,11 @@
     "speaker:andreas.marek1"
   ],
   "location": "Brisbane, AU",
-  "organization": "GraphQL Java"
+  "organization": "GraphQL Java",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/andimarek/"
+    }
+  ]
 }

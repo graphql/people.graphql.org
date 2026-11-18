@@ -6,5 +6,11 @@
     "github:riginoommen"
   ],
   "location": "India",
-  "organization": "Red Hat LLC"
+  "organization": "Red Hat LLC",
+  "links": [
+    {
+      "label": "Twitter",
+      "url": "https://twitter.com/riginoommen"
+    }
+  ]
 }

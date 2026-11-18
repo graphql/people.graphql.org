@@ -1,0 +1,39 @@
+{
+  "name": "GraphQL Day Singapore",
+  "url": "https://graphql.org/day/2026/singapore/",
+  "sessions": [
+    {
+      "id": "80952503-07dd-4e31-acaf-b9e400f55126",
+      "name": "Securing GraphQL at Scale with Zero Trust APIs",
+      "event_start": "2026-04-15T15:55:00+08:00",
+      "event_end": "2026-04-15T16:20:00+08:00",
+      "speakers": [
+        "akshat111111"
+      ],
+      "venue": "Stage 3",
+      "description": "Modern microservice architectures often decentralize authentication and authorization, leading to inconsistent security policies and increased attack surfaces. GraphQL, while powerful, introduces unique risks such as over-fetching, query batching abuse, and introspection-based attacks that many teams underestimate.\n\nIn this talk, I present a real-world case study of building a secure, identity-aware GraphQL gateway that enforces Zero Trust principles across distributed services. By integrating centralized identity management with Keycloak and leveraging service mesh technologies like Istio and Envoy, we created a unified layer for authentication, authorization, and traffic governance.\n\nThe session will walk through practical challenges, including enforcing fine-grained access control, implementing query cost analysis, and mitigating abuse patterns in production. Attendees will gain insights into designing secure GraphQL APIs that scale without compromising performance or developer experience.\n\nThis talk matters because API security is no longer optional. As organizations increasingly adopt GraphQL, understanding how to secure it in real-world systems is critical to preventing data leaks and maintaining trust."
+    },
+    {
+      "id": "2a24223a-16d0-40fa-821b-b91c491ff9a6",
+      "name": "GraphQL as the Execution Layer for AI Agents",
+      "event_start": "2026-04-15T16:20:00+08:00",
+      "event_end": "2026-04-15T16:45:00+08:00",
+      "speakers": [
+        "pascalsenn"
+      ],
+      "venue": "Stage 3",
+      "description": "Your next million API consumers won't be developers. They'll be AI agents. And they don't read documentation, parse hypermedia links, or guess which of your 200 REST endpoints returns the data they need.\n\nThis talk examines what happens when autonomous AI agents become the primary consumers of your API layer. Drawing on real data from Singapore's public government APIs, I'll show how REST responses waste 30–60% of an agent's token budget on structural overhead, and how a typed, self-describing schema changes the equation entirely.\n\nWe'll walk through the three properties that make an API truly agent-native: discoverability, precision, and composability. We'll look at what it would take to unify API estates like Singapore's 3,000+ government APIs across 75+ agencies into a single, self-describing surface. A pattern Gartner expects 30% of enterprises to adopt by 2027.\n\nYou'll leave with a framework for what makes an API truly agent-native, why GraphQL's type system and federation model get you there, and how to start without a rewrite."
+    },
+    {
+      "id": "02d9d427-d1ff-4f78-8d8c-243565d0f1cd",
+      "name": "Closing the Loop: How GraphQL Gives Coding Agents Eyes on What Actually Matters",
+      "event_start": "2026-04-15T16:45:00+08:00",
+      "event_end": "2026-04-15T17:10:00+08:00",
+      "speakers": [
+        "michaelstaib"
+      ],
+      "venue": "Stage 3",
+      "description": "Coding agents are reshaping how we build software. Implementing features, refactoring systems, and shipping changes at a pace unthinkable 6 months ago. But to be successful with agents you need the right feedback loop. One that guides your agent to success, not into the spiral of death.\n\nAsk Claude to add a review system to your product API. Without knowing what's in use, it might reshape your types, move fields, and break your deployed clients because it is missing a crucial feedback loop of what's in use in your clients.\n\nGraphQL changes this. Every client operation explicitly declares the exact fields and types it needs. That gives you something rare: field-level usage data across your entire consumer base. Not endpoint hits, but actual demand, broken down to the individual field.\n\nWhen coding agents can access this data, they stop guessing. Evolve your schema grounded in reality, not assumptions.\n\nThis talk shows how GraphQL's inherent usage visibility and the rise of coding agents create a feedback loop that didn't exist before. And why it matters for anyone building APIs that need to evolve fast."
+    }
+  ]
+}

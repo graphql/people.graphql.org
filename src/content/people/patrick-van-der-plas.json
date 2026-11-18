@@ -1,0 +1,14 @@
+{
+  "name": "Patrick van der Plas",
+  "avatarUrl": "/avatars/patrick-van-der-plas.png",
+  "organization": "HEMA",
+  "sourceIds": [
+    "graphqlday:patrick-van-der-plas"
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/patrick-van-der-plas/"
+    }
+  ]
+}

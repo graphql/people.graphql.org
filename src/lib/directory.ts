@@ -6,6 +6,7 @@ export interface Person {
   avatarUrl?: string;
   location?: string;
   organization?: string;
+  links?: { label: string; url: string }[];
   sourceIds: string[];
 }
 export interface Article {
@@ -39,7 +40,14 @@ export interface Membership {
   links?: { label: string; url: string }[];
   image?: string;
   article?: Article;
-  talk?: { title: string; id: string; videoId?: string };
+  talk?: {
+    title: string;
+    id: string;
+    groupId?: string;
+    url?: string;
+    videoId?: string;
+    description?: string;
+  };
 }
 export type Mode = "grid" | "list" | "article";
 export interface DirectoryPage {

@@ -7,5 +7,15 @@
     "speaker:pascal.senn"
   ],
   "location": "Zurich, CH",
-  "organization": "ChilliCream"
+  "organization": "ChilliCream",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/pascal-senn-90899a15a/"
+    },
+    {
+      "label": "Website",
+      "url": "https://chillicream.com"
+    }
+  ]
 }

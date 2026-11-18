@@ -8,5 +8,11 @@
     "speaker:martinbonnin42"
   ],
   "location": "Paris, FR",
-  "organization": "Apollo"
+  "organization": "Apollo",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/martinbonnin"
+    }
+  ]
 }

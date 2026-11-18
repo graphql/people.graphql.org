@@ -1,0 +1,18 @@
+{
+  "name": "Santhosh Jose",
+  "avatarUrl": "/avatars/santhosh-jose.png",
+  "organization": "IBS Software Plc",
+  "sourceIds": [
+    "graphqlday:santhosh-jose"
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/josesanthosh/"
+    },
+    {
+      "label": "Website",
+      "url": "https://www.santhoshjose.dev/"
+    }
+  ]
+}

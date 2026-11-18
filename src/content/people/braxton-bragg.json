@@ -4,5 +4,11 @@
   "organization": "Meta",
   "sourceIds": [
     "speaker:braxtonbragg1"
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/braxtonbragg/"
+    }
   ]
 }

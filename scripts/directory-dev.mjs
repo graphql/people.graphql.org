@@ -40,6 +40,7 @@ export default function directoryDev() {
         if (!(
           relative.startsWith("src/content/") ||
           relative === "src/data/identity-aliases.json" ||
+          relative === "src/data/graphqlday-talk-aliases.json" ||
           relative === "src/config/directory-pages.mjs"
         ))
           return;
