@@ -2,11 +2,11 @@
   "attendees": [
     {
       "github": "aenimus",
-      "name": "David Stutt",
+      "name": "David",
       "org": "WunderGraph",
-      "location": "Midlands, UK",
-      "count": 12,
-      "lastMeeting": "2026-09-03"
+      "location": "UK",
+      "count": 13,
+      "lastMeeting": "2026-11-12"
     },
     {
       "github": "agata-wit",
@@ -76,9 +76,9 @@
       "github": "dariuszkuc",
       "name": "Derek Kuc",
       "org": "Apollo",
-      "location": "Chicago, IL, USA",
-      "count": 55,
-      "lastMeeting": "2026-09-03"
+      "location": "Chicago, USA",
+      "count": 56,
+      "lastMeeting": "2026-11-12"
     },
     {
       "github": "devsergiy",
@@ -317,8 +317,8 @@
       "name": "Michael Staib",
       "org": "ChilliCream",
       "location": "Zurich, CH",
-      "count": 76,
-      "lastMeeting": "2026-09-03"
+      "count": 77,
+      "lastMeeting": "2026-11-12"
     },
     {
       "github": "n1ru4l",

@@ -670,7 +670,8 @@
       "avatarUrl": "https://github.com/dariuszkuc.png",
       "avatarAlt": "Derek Kuc",
       "cohort": "2025-12",
-      "emeriti": false,
+      "emeriti": true,
+      "term": "2025-2026",
       "location": {
         "name": "United States",
         "flag": "🇺🇸"
@@ -703,7 +704,8 @@
       "avatarUrl": "https://github.com/gilgardosh.png",
       "avatarAlt": "Gil Gardosh",
       "cohort": "2025-12",
-      "emeriti": false,
+      "emeriti": true,
+      "term": "2025-2026",
       "location": {
         "name": "Israel",
         "flag": "🇮🇱"
@@ -895,7 +897,8 @@
       "avatarUrl": "https://github.com/EmrysMyrddin.png",
       "avatarAlt": "Valentin Cocaud",
       "cohort": "2025-12",
-      "emeriti": false,
+      "emeriti": true,
+      "term": "2025-2026",
       "location": {
         "name": "France",
         "flag": "🇫🇷"
@@ -1142,6 +1145,57 @@
         {
           "label": "Website",
           "url": "https://www.jeanlucas.me/"
+        }
+      ],
+      "maintainerProjects": [],
+      "graphqlLocals": []
+    },
+    {
+      "name": "Dale Seo",
+      "github": "daleseo",
+      "avatarUrl": "/avatars/daleseo.png",
+      "avatarAlt": "Dale Seo",
+      "cohort": "2026-12",
+      "emeriti": false,
+      "location": {
+        "name": "Toronto, ON, CA",
+        "flag": "🇨🇦"
+      },
+      "askMeAbout": [
+        "Apollo Skills",
+        "GraphQL & AI",
+        "Korean developer community"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/daleseo"
+        }
+      ],
+      "organizes": [
+        {
+          "name": "GraphQL Toronto"
+        }
+      ],
+      "maintainerProjects": [],
+      "graphqlLocals": ["Toronto"]
+    },
+    {
+      "name": "David Stutt",
+      "github": "aenimus",
+      "avatarUrl": "/avatars/aenimus.png",
+      "avatarAlt": "David Stutt",
+      "cohort": "2026-12",
+      "emeriti": false,
+      "location": {
+        "name": "Midlands, UK",
+        "flag": "🇬🇧"
+      },
+      "askMeAbout": ["Cosmo", "federation"],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aenimus"
         }
       ],
       "maintainerProjects": [],
