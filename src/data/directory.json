@@ -676,7 +676,7 @@
         "github:andimarek",
         "speaker:andreas.marek1"
       ],
-      "location": "Brisbane, AU",
+      "location": "Brisbane, Australia",
       "organization": "GraphQL Java"
     },
     "andreas-heiberg": {
@@ -1918,7 +1918,7 @@
         "github:jerelmiller",
         "speaker:jerel.miller"
       ],
-      "location": "Windsor, CO, US",
+      "location": "Windsor, CO",
       "organization": "Apollo"
     },
     "jim-barton": {
@@ -2039,7 +2039,7 @@
     },
     "juiceppe": {
       "name": "Giuseppe Abrignani",
-      "avatarUrl": "/avatars/giuseppe-abrignani.jpg",
+      "avatarUrl": "/avatars/juiceppe.png",
       "location": "Copenhagen, DK",
       "sourceIds": [
         "ambassador:giuseppe-abrignani",
@@ -2982,7 +2982,7 @@
     "s3wasser": {
       "name": "Sabrina Wasserman",
       "githubUsername": "s3wasser",
-      "avatarUrl": "/avatars/sabrina-wasserman.jpg",
+      "avatarUrl": "/avatars/s3wasser.png",
       "location": "United States",
       "sourceIds": [
         "github:s3wasser",
@@ -3671,7 +3671,7 @@
     "zkozina": {
       "name": "Željko Kozina",
       "githubUsername": "zkozina",
-      "avatarUrl": "/avatars/zeljko-kozina.jpg",
+      "avatarUrl": "/avatars/zkozina.png",
       "location": "Dublin, ROI",
       "organization": "Chronomill",
       "sourceIds": [
@@ -5095,8 +5095,8 @@
       "person": "andimarek",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 3,
-      "lastActive": "2023-01-11"
+      "count": 4,
+      "lastActive": "2026-11-05"
     },
     {
       "person": "anthonymdev",
@@ -5151,8 +5151,8 @@
       "person": "benjie",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 72,
-      "lastActive": "2026-10-15"
+      "count": 75,
+      "lastActive": "2026-12-03"
     },
     {
       "person": "bignimbus",
@@ -5228,8 +5228,8 @@
       "person": "daleseo",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 1,
-      "lastActive": "2026-11-05"
+      "count": 2,
+      "lastActive": "2026-12-03"
     },
     {
       "person": "dariuszkuc",
@@ -5291,8 +5291,8 @@
       "person": "fotoetienne",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 32,
-      "lastActive": "2026-02-05"
+      "count": 33,
+      "lastActive": "2026-12-03"
     },
     {
       "person": "ghmcadams",
@@ -5368,8 +5368,8 @@
       "person": "jerelmiller",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 2,
-      "lastActive": "2025-11-06"
+      "count": 3,
+      "lastActive": "2026-12-03"
     },
     {
       "person": "joeynenni",
@@ -5438,8 +5438,8 @@
       "person": "leebyron",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 80,
-      "lastActive": "2027-01-21"
+      "count": 78,
+      "lastActive": "2026-12-17"
     },
     {
       "person": "leifhanack",
@@ -5466,8 +5466,8 @@
       "person": "magicmark",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 20,
-      "lastActive": "2026-09-17"
+      "count": 21,
+      "lastActive": "2026-11-19"
     },
     {
       "person": "martijnwalraven",
@@ -5487,8 +5487,8 @@
       "person": "martinbonnin",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 35,
-      "lastActive": "2026-10-15"
+      "count": 36,
+      "lastActive": "2026-12-03"
     },
     {
       "person": "maryelizbeth",
@@ -5522,8 +5522,8 @@
       "person": "mjmahone",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 51,
-      "lastActive": "2026-09-03"
+      "count": 52,
+      "lastActive": "2026-12-03"
     },
     {
       "person": "mjmahone",
@@ -5585,8 +5585,8 @@
       "person": "pascalsenn",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 17,
-      "lastActive": "2026-09-17"
+      "count": 19,
+      "lastActive": "2026-12-03"
     },
     {
       "person": "phillip-kruger",
@@ -5634,8 +5634,8 @@
       "person": "robrichard",
       "page": "wg/spec",
       "label": "GraphQL Specification WG",
-      "count": 59,
-      "lastActive": "2026-10-15"
+      "count": 63,
+      "lastActive": "2026-12-17"
     },
     {
       "person": "robzhu",
@@ -6054,8 +6054,8 @@
       "person": "aenimus",
       "page": "wg/federation",
       "label": "Federation WG",
-      "count": 12,
-      "lastActive": "2026-09-03"
+      "count": 13,
+      "lastActive": "2026-11-12"
     },
     {
       "person": "agata-wit",
@@ -6117,8 +6117,8 @@
       "person": "dariuszkuc",
       "page": "wg/federation",
       "label": "Federation WG",
-      "count": 55,
-      "lastActive": "2026-09-03"
+      "count": 56,
+      "lastActive": "2026-11-12"
     },
     {
       "person": "devsergiy",
@@ -6327,8 +6327,8 @@
       "person": "michaelstaib",
       "page": "wg/federation",
       "label": "Federation WG",
-      "count": 76,
-      "lastActive": "2026-09-03"
+      "count": 77,
+      "lastActive": "2026-11-12"
     },
     {
       "person": "n1ru4l",
@@ -6481,15 +6481,15 @@
       "person": "benjie",
       "page": "wg/golden-path",
       "label": "Golden Path WG",
-      "count": 7,
-      "lastActive": "2026-08-13"
+      "count": 8,
+      "lastActive": "2026-11-12"
     },
     {
       "person": "egoodwinx",
       "page": "wg/golden-path",
       "label": "Golden Path WG",
-      "count": 1,
-      "lastActive": "2026-02-12"
+      "count": 2,
+      "lastActive": "2026-11-12"
     },
     {
       "person": "gmale",
@@ -6516,8 +6516,8 @@
       "person": "jerelmiller",
       "page": "wg/golden-path",
       "label": "Golden Path WG",
-      "count": 7,
-      "lastActive": "2026-08-13"
+      "count": 8,
+      "lastActive": "2026-11-12"
     },
     {
       "person": "magicmark",
@@ -7820,8 +7820,9 @@
       "person": "dariuszkuc",
       "page": "ambassadors",
       "label": "GraphQL Ambassador",
-      "emeriti": false,
+      "emeriti": true,
       "cohort": "2025-12",
+      "term": "2025-2026",
       "interests": [
         "Apollo Federation",
         "GraphQL testing"
@@ -7853,8 +7854,9 @@
       "person": "gilgardosh",
       "page": "ambassadors",
       "label": "GraphQL Ambassador",
-      "emeriti": false,
+      "emeriti": true,
       "cohort": "2025-12",
+      "term": "2025-2026",
       "interests": [
         "GraphQL Mesh",
         "API integration",
@@ -8037,8 +8039,9 @@
       "person": "emrysmyrddin",
       "page": "ambassadors",
       "label": "GraphQL Ambassador",
-      "emeriti": false,
+      "emeriti": true,
       "cohort": "2025-12",
+      "term": "2025-2026",
       "interests": [
         "GraphQL Gateway",
         "GraphQL Mesh",
@@ -8105,7 +8108,7 @@
           "url": "https://www.linkedin.com/in/ayush-more-3b4154341/"
         },
         {
-          "label": "Website",
+          "label": "Hashnode",
           "url": "https://heyyayush.hashnode.dev/"
         }
       ]
@@ -8237,7 +8240,7 @@
           "url": "https://x.com/eeshaantwts"
         },
         {
-          "label": "Website",
+          "label": "Substack",
           "url": "https://eeshaans.substack.com/"
         }
       ]
@@ -8267,6 +8270,76 @@
         {
           "label": "Website",
           "url": "https://www.jeanlucas.me/"
+        }
+      ]
+    },
+    {
+      "person": "daleseo",
+      "page": "ambassadors",
+      "label": "GraphQL Ambassador",
+      "emeriti": false,
+      "cohort": "2026-12",
+      "interests": [
+        "Apollo Skills",
+        "GraphQL & AI",
+        "Korean developer community"
+      ],
+      "maintainerProjects": [],
+      "graphqlLocals": [
+        "Toronto"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/daleseo"
+        },
+        {
+          "label": "Bluesky",
+          "url": "https://bsky.app/profile/daleseo.com"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/daleseo/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/DaleSeo"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@DaleSeo"
+        },
+        {
+          "label": "Website",
+          "url": "https://daleseo.com"
+        },
+        {
+          "label": "Podcast",
+          "title": "DaleJule",
+          "url": "https://dalejule.com/"
+        }
+      ]
+    },
+    {
+      "person": "aenimus",
+      "page": "ambassadors",
+      "label": "GraphQL Ambassador",
+      "emeriti": false,
+      "cohort": "2026-12",
+      "interests": [
+        "Cosmo",
+        "federation"
+      ],
+      "maintainerProjects": [],
+      "graphqlLocals": [],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aenimus"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/davidstutt/"
         }
       ]
     },

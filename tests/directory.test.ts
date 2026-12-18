@@ -101,6 +101,49 @@ test("search matches username substrings and word beginnings in other fields", (
     assert.equal(matchesSearch(example, query), false, query);
 });
 
+test("search ignores accents in queries and searchable fields", () => {
+  const zeljko = entriesFor(pageFor("ambassadors")).find(
+    (person) => person.slug === "zkozina",
+  )!;
+  for (const query of ["zel", "ŽEL", "zeljko", "kozina"])
+    assert.equal(matchesSearch(zeljko, query), true, query);
+
+  const example = {
+    ...zeljko,
+    name: "Élodie Mu\u0308ller-Jones",
+    githubUsername: "example",
+    location: "São Paulo",
+    organization: "Café",
+    memberships: [
+      { person: "example", page: "wg/spec", label: "Spécification WG" },
+    ],
+    articles: [
+      {
+        title: "Résumé",
+        description: "",
+        href: "/story/",
+        publishedAt: "2026-01-01",
+        recordedAt: "2025-12-01",
+      },
+    ],
+  };
+  for (const query of [
+    "elo",
+    "ÉLO",
+    "E\u0301lo",
+    "muller",
+    "sao",
+    "cafe",
+    "spec",
+    "resume",
+    "éxample",
+    "elo sao resume",
+  ])
+    assert.equal(matchesSearch(example, query), true, query);
+  for (const query of ["lodie", "uller", "aulo", "missing"])
+    assert.equal(matchesSearch(example, query), false, query);
+});
+
 test("Stars cards match their person's GitHub username and class year", () => {
   for (const year of ["2024", "2025", "2026"]) {
     const entries = entriesFor(pageFor(`stars/${year}`));

@@ -1,15 +1,19 @@
 import type { Entry } from "./directory";
 
+function normalizeSearch(value: string): string {
+  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
 export function matchesSearch(person: Entry, search: string): boolean {
-  const terms = search.toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  const username = person.githubUsername?.toLocaleLowerCase() ?? "";
+  const terms = normalizeSearch(search).split(/\s+/).filter(Boolean);
+  const username = normalizeSearch(person.githubUsername ?? "");
   const fields = [
     person.name,
     person.location,
     person.organization,
     ...person.memberships.map((membership) => membership.label),
     ...person.articles.map((article) => article.title),
-  ].map((value) => value?.toLocaleLowerCase() ?? "");
+  ].map((value) => normalizeSearch(value ?? ""));
   return terms.every(
     (term) =>
       username.includes(term) ||
