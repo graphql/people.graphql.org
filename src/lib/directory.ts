@@ -36,7 +36,7 @@ export interface Membership {
   aboutYear?: number;
   maintainerProjects?: string[];
   graphqlLocals?: string[];
-  links?: { label: string; url: string }[];
+  links?: { label: string; url: string; title?: string }[];
   image?: string;
   article?: Article;
   talk?: { title: string; id: string; videoId?: string };

@@ -963,7 +963,7 @@
           "url": "https://www.linkedin.com/in/ayush-more-3b4154341/"
         },
         {
-          "label": "Website",
+          "label": "Hashnode",
           "url": "https://heyyayush.hashnode.dev/"
         }
       ],
@@ -1110,7 +1110,7 @@
           "url": "https://x.com/eeshaantwts"
         },
         {
-          "label": "Website",
+          "label": "Substack",
           "url": "https://eeshaans.substack.com/"
         }
       ],
@@ -1170,6 +1170,31 @@
         {
           "label": "GitHub",
           "url": "https://github.com/daleseo"
+        },
+        {
+          "label": "Bluesky",
+          "url": "https://bsky.app/profile/daleseo.com"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/daleseo/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/DaleSeo"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@DaleSeo"
+        },
+        {
+          "label": "Website",
+          "url": "https://daleseo.com"
+        },
+        {
+          "label": "Podcast",
+          "title": "DaleJule",
+          "url": "https://dalejule.com/"
         }
       ],
       "organizes": [
@@ -1196,6 +1221,10 @@
         {
           "label": "GitHub",
           "url": "https://github.com/aenimus"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/davidstutt/"
         }
       ],
       "maintainerProjects": [],

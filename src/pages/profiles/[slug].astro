@@ -1,7 +1,7 @@
 ---
 import SocialLink from "../../components/SocialLink.astro";
 import CopyLink from "../../components/CopyLink.astro";
-import { socialIcons } from "../../lib/social-links";
+import { socialIcons, websitePlatforms } from "../../lib/social-links";
 import Avatar from "../../components/Avatar";
 import Layout from "../../layouts/Layout.astro";
 import {
@@ -91,29 +91,33 @@ const profileLinks = [
           "threads.com": "threads",
           "youtube.com": "youtube",
           "youtu.be": "youtube",
+          "medium.com": "medium",
         } as Record<string, string>
       )[host] ?? link.label.toLowerCase();
     const handle = parts.at(-1)?.replace(/^@/, "");
     const text =
-      platform === "linkedin"
+      link.title ??
+      (platform === "linkedin"
         ? person.name
-        : ["github", "twitter", "bluesky", "threads"].includes(platform) &&
+        : ["github", "twitter", "bluesky", "threads", "medium"].includes(platform) &&
             handle
           ? `@${handle}`
           : platform === "youtube" && parts[0]?.startsWith("@")
             ? parts[0]
-            : platform === "website"
-              ? host
-              : link.label;
+            : ["hashnode", "substack"].includes(platform)
+              ? host.split(".")[0]
+              : platform === "website"
+                ? host
+                : link.label);
     return { ...link, text, platform, host, icon: socialIcons[platform] ?? "globe" };
   })
   .sort((a, b) => {
     const rank = (platform: string) =>
-      platform === "github" ? 0 : platform === "website" ? 2 : 1;
+      platform === "github" ? 0 : websitePlatforms.has(platform) ? 2 : 1;
     return (
       rank(a.platform) - rank(b.platform) ||
-      (a.platform === "website" ? a.host : a.platform).localeCompare(
-        b.platform === "website" ? b.host : b.platform,
+      (websitePlatforms.has(a.platform) ? a.host : a.platform).localeCompare(
+        websitePlatforms.has(b.platform) ? b.host : b.platform,
       ) ||
       a.url.localeCompare(b.url)
     );
