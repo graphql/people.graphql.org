@@ -45,7 +45,7 @@ The workflow in `.github/workflows/deploy-pages.yml` builds and checks the site 
 - `/stars/`: all Stars, with annual directories at `/stars/<year>/`, a page for each card at `/stars/<year>/cards/<github-username>/` and background at `/stars/about/`.
 - `/wg/`: working-group participants and the TSC, with directories for each group and `/wg/tsc/` for current and emeritus TSC members.
 - `/ambassadors/`: current and emeritus ambassadors.
-- `/speakers/`: GraphQLConf and GraphQL Day speakers, with event directories at `/speakers/graphqlconf-<year>/` and `/speakers/graphqlday-<city>-<year>/`.
+- `/speakers/`: GraphQLConf and GraphQL Day speakers, with GraphQLConf categories at `/speakers/graphqlconf-<year>/` and a combined GraphQL Day category at `/speakers/graphqlday/`. Individual event directories remain at `/speakers/graphqlday-<city>-<year>/` for profile links and location labels.
 - `/profiles/<slug>/`: a person's participation, stories, talks and available Stars cards.
 
 Directories share search, navigation and grid/list views. Article view is available where there are stories and is the default for `/stories/`. Use `?view=list` or `?view=article` to link to a view; explicit grid/list choices carry across category links. Search covers names, usernames, locations, organizations, participation labels and story titles. Counts represent people, not appearances.
@@ -119,7 +119,9 @@ Conference imports exclude cancelled events and events without speakers. Speaker
 
 GraphQL Day appearances share a profile entry when their titles, speaker slugs and published descriptions match. Matching ignores speaker order, whitespace and typographic quotation marks. Each city keeps its own schedule ID and profile anchor.
 
-For known repeats with different wording, edit `src/data/graphqlday-talk-aliases.json`. Map each alternate appearance ID (`graphqlday-<city>-<year>-<session-id>`) directly to the preferred appearance ID. The profile uses the preferred session’s title, description and schedule URL, and includes the event links from both automatic groups.
+For repeats across GraphQLConf and GraphQL Day or talks with different wording, edit `src/data/talk-aliases.json`. Map each alternate ID directly to the preferred ID. Use the schedule event ID for GraphQLConf and `graphqlday-<city>-<year>-<session-id>` for GraphQL Day. You can also copy these IDs from profile links after `#talk-`.
+
+The preferred appearance supplies the title, description and schedule URL. The profile keeps every event link, embeds the first available recording in event order and links to any other recordings by event name. For example, Jeff Auriemma’s GraphQLConf 2026 ID maps to his New York ID so the profile uses the New York title and link with the GraphQLConf recording.
 
 ## Where to make changes
 

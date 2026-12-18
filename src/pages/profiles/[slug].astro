@@ -44,8 +44,15 @@ const talkGroups = Map.groupBy(talkAppearances, (appearance) =>
 const talks = Array.from(talkGroups.values(), (events) => ({
   events,
   talk: events.find(({ talk }) => talk.id === talk.groupId)?.talk ?? events[0].talk,
-  videoId: events.find(({ talk }) => talk.videoId)?.talk.videoId,
-}));
+  recordings: events.filter(({ talk }, index) =>
+    talk.videoId && events.findIndex((e) => e.talk.videoId === talk.videoId) === index,
+  ),
+  latestDate: events.map(({ talk }) => talk.date).sort().at(-1)!,
+})).sort(
+  (a, b) =>
+    Number(b.recordings.length > 0) - Number(a.recordings.length > 0) ||
+    b.latestDate.localeCompare(a.latestDate),
+);
 const interests = [...new Set(appearances.flatMap((m) => m.interests ?? []))];
 const bio = appearances.find((m) => m.about);
 const anchor = person.githubUsername ?? slug;
@@ -328,16 +335,18 @@ const profileLinks = [
     {talks.length > 0 && (
       <section class={styles.section} aria-labelledby="talks-title">
         <h2 id="talks-title">Talks & appearances</h2>
-        {talks.map(({ events, talk, videoId }) => (
+        {talks.map(({ events, talk, recordings }) => (
           <article id={`talk-${talk.id}`} class={styles.talk}>
             <div class={styles.talkEvents}>
               {events.map((appearance) => (
                 <a
                   id={appearance.talk.id !== talk.id ? `talk-${appearance.talk.id}` : undefined}
                   class={styles.event}
-                  href={`${hrefFor(appearance.page)}#${anchor}`}
+                  href={`${hrefFor(appearance.page.startsWith("speakers/graphqlday-") ? "speakers/graphqlday" : appearance.page)}#${anchor}`}
                 >
-                  {pageFor(appearance.page).title} ↗
+                  {events.length > 1
+                    ? pageFor(appearance.page).title.replace(/^GraphQLConf /, "GraphQL Conf ")
+                    : pageFor(appearance.page).title} ↗
                 </a>
               ))}
             </div>
@@ -348,18 +357,30 @@ const profileLinks = [
                 </a>
               ) : talk.title}
             </h3>
-            {videoId ? (
+            {talk.description && (
+              <p class={styles.talkDescription}>{talk.description}</p>
+            )}
+            {recordings.length > 0 && (
               <iframe
-                src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+                src={`https://www.youtube-nocookie.com/embed/${recordings[0].talk.videoId}`}
                 title={talk.title}
                 loading="lazy"
                 allow="encrypted-media; picture-in-picture; fullscreen"
                 allowfullscreen
                 referrerpolicy="strict-origin-when-cross-origin"
               />
-            ) : talk.description && (
-              <p class={styles.talkDescription}>{talk.description}</p>
             )}
+            {recordings.slice(1).map((recording) => (
+              <p>
+                <a
+                  href={`https://www.youtube.com/watch?v=${recording.talk.videoId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Watch the {pageFor(recording.page).title} recording ↗
+                </a>
+              </p>
+            ))}
           </article>
         ))}
       </section>

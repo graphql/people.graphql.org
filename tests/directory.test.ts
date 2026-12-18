@@ -9,9 +9,48 @@ import {
   people,
   memberships,
   pages,
+  categoriesFor,
 } from "../src/lib/directory.ts";
 const now = new Date("2026-10-08T12:00:00Z");
 const base = { person: "example", page: "wg/spec", label: "Specification WG" };
+
+test("GraphQL Day has one speaker category covering every city's speakers", () => {
+  const category = pageFor("speakers/graphqlday");
+  const subcategories = categoriesFor("speakers").sub;
+  assert.equal(category.title, "GraphQL Day 2026");
+  assert.deepEqual(
+    subcategories.filter((p) => p.slug.startsWith("speakers/graphqlday")),
+    [category],
+  );
+  assert.ok(subcategories.some((p) => p.slug.startsWith("speakers/graphqlconf-")));
+  const appearances = memberships.filter((m) =>
+    m.page.startsWith("speakers/graphqlday-"),
+  );
+  const entries = entriesFor(category);
+  assert.ok(appearances.length > 0);
+  assert.deepEqual(
+    entries.map((e) => e.slug).sort(),
+    [...new Set(appearances.map((m) => m.person))].sort(),
+  );
+  assert.deepEqual(
+    new Set(entries.flatMap((e) => e.memberships)),
+    new Set(appearances),
+  );
+});
+
+test("David's repeated GraphQL Day talk keeps both profile locations and its shared group", () => {
+  const appearances = memberships.filter(
+    (m) => m.person === "aenimus" && m.page.startsWith("speakers/graphqlday-"),
+  );
+  assert.deepEqual(appearances.map((m) => pageFor(m.page).title), [
+    "GraphQL Day London 2026",
+    "GraphQL Days Paris 2026",
+  ]);
+  assert.equal(new Set(appearances.map((m) => m.talk!.groupId)).size, 1);
+  assert.equal(new Set(appearances.map((m) => m.talk!.id)).size, 2);
+  for (const appearance of appearances)
+    assert.ok(entriesFor(pageFor(appearance.page)).some((e) => e.slug === "aenimus"));
+});
 
 test("cancelled conference sessions are excluded even when marked active", () => {
   const cancelledIds = new Set([

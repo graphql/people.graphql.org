@@ -9,6 +9,7 @@ import {
   tscPage,
   workingGroupPage,
   conferencePage,
+  graphQLDayPage,
 } from "../src/config/directory-pages.mjs";
 import { talkTitle } from "./talk-title.mjs";
 
@@ -298,7 +299,8 @@ for (const s of speakerData.speakers) {
       });
   }
 }
-function talkMedia({ video_stream, description }) {
+function talkMedia({ video_stream, description }, { keepDescription = false } = {}) {
+  const media = {};
   if (video_stream) {
     try {
       const url = new URL(video_stream);
@@ -306,7 +308,10 @@ function talkMedia({ video_stream, description }) {
       if (["www.youtube.com", "youtube.com"].includes(url.hostname))
         videoId = url.searchParams.get("v");
       else if (url.hostname === "youtu.be") videoId = url.pathname.slice(1);
-      if (videoId && /^[\w-]{11}$/.test(videoId)) return { videoId };
+      if (videoId && /^[\w-]{11}$/.test(videoId)) {
+        media.videoId = videoId;
+        if (!keepDescription) return media;
+      }
     } catch {
       // A malformed video link can still have a usable abstract.
     }
@@ -319,7 +324,8 @@ function talkMedia({ video_stream, description }) {
     .replace(/<\/?(?:li|ul|ol|p|strong|b|em|i)>/gi, "")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-  return text ? { description: text } : {};
+  if (text) media.description = text;
+  return media;
 }
 for (const file of (
   await readdir(path.join(root, "src/content/talks/graphqlconf"))
@@ -350,6 +356,7 @@ for (const file of (
           : {}),
         talk: {
           title: talkTitle(event.name, event.speakers),
+          date: event.event_start.slice(0, 10),
           id: event.id,
           ...media,
         },
@@ -359,7 +366,6 @@ for (const file of (
 }
 const talksDir = "src/content/talks";
 const graphQLDayTalkIds = new Map();
-const groupByAppearance = new Map();
 const comparableText = (value) => value.normalize("NFC")
   .replace(/[‘’]/g, "'")
   .replace(/[“”]/g, '"')
@@ -378,6 +384,7 @@ function graphQLDayGroupId(session, appearanceId) {
   return graphQLDayTalkIds.get(key);
 }
 
+pages.push(graphQLDayPage);
 for (const conference of (await readdir(path.join(root, talksDir))).sort()) {
   if (!conference.startsWith("graphqlday-")) continue;
   const folder = `${talksDir}/${conference}`;
@@ -386,13 +393,13 @@ for (const conference of (await readdir(path.join(root, talksDir))).sort()) {
     if (!year) continue;
     const schedule = await read(`${folder}/${file}`);
     const page = conferencePage(conference, schedule.name, year);
+    page.parent = graphQLDayPage.slug;
     pages.push(page);
     for (const session of schedule.sessions) {
-      const media = talkMedia(session);
+      const media = talkMedia(session, { keepDescription: true });
       // Keep city-specific IDs for source URLs and incoming profile links.
       const id = `${conference}-${year}-${session.id}`;
       const groupId = graphQLDayGroupId(session, id);
-      groupByAppearance.set(id, groupId);
       for (const person of session.speakers) {
         if (!people.has(person))
           throw new Error(`Unknown speaker "${person}" in ${folder}/${file}`);
@@ -400,6 +407,7 @@ for (const conference of (await readdir(path.join(root, talksDir))).sort()) {
           label: page.title,
           talk: {
             title: session.name,
+            date: session.event_start.slice(0, 10),
             id,
             groupId,
             url: new URL(`talks/${session.id}/`, schedule.url).href,
@@ -411,19 +419,24 @@ for (const conference of (await readdir(path.join(root, talksDir))).sort()) {
   }
 }
 // Apply editorial choices to complete automatic groups, regardless of import order.
-const talkAliases = await read("src/data/graphqlday-talk-aliases.json");
+const groupByAppearance = new Map();
+for (const { talk } of memberships) {
+  if (talk) groupByAppearance.set(talk.id, talk.groupId ?? talk.id);
+}
+const talkAliases = await read("src/data/talk-aliases.json");
 const preferredByGroup = new Map();
 for (const [alternate, preferred] of Object.entries(talkAliases)) {
   for (const id of [alternate, preferred]) {
     const group = groupByAppearance.get(id);
-    if (!group) throw new Error(`Unknown GraphQL Day appearance in talk aliases: ${id}`);
+    if (!group) throw new Error(`Unknown appearance in talk aliases: ${id}`);
     if (preferredByGroup.has(group) && preferredByGroup.get(group) !== preferred)
-      throw new Error(`Conflicting preferred appearances for GraphQL Day talk: ${id}`);
+      throw new Error(`Conflicting preferred appearances for talk: ${id}`);
     preferredByGroup.set(group, preferred);
   }
 }
 for (const { talk } of memberships) {
-  const preferred = preferredByGroup.get(talk?.groupId);
+  if (!talk) continue;
+  const preferred = preferredByGroup.get(talk.groupId ?? talk.id);
   if (preferred) talk.groupId = preferred;
 }
 

@@ -42,6 +42,7 @@ export interface Membership {
   article?: Article;
   talk?: {
     title: string;
+    date: string;
     id: string;
     groupId?: string;
     url?: string;
@@ -122,7 +123,10 @@ export function isActive(m: Membership, now = new Date()) {
 export function entriesFor(page: DirectoryPage): Entry[] {
   const selected = memberships.filter(
     (m) =>
-      !page.slug || m.page === page.slug || m.page.startsWith(page.slug + "/"),
+      !page.slug ||
+      m.page === page.slug ||
+      m.page.startsWith(page.slug + "/") ||
+      pageFor(m.page).parent === page.slug,
   );
   const grouped = new Map<string, Membership[]>();
   for (const m of selected)

@@ -114,15 +114,36 @@ export const workingGroupPage = ({ slug, name, description, action }) => ({
   parent: "wg",
   mode: "grid",
 });
+
+const graphQLConfDescriptions = {
+  2026: "GraphQLConf took place in Fremont, California, on 19–20 May 2026. On 21 May, working group members gathered at the Meta campus for WG Day.",
+  2025: "GraphQLConf came to Amsterdam, the Netherlands, from 8 to 10 September 2025. The middle day, Community Day, celebrated community contributions and featured an unconference where attendees led the discussions.",
+  2024: "Meet the speakers and explore their talks from GraphQLConf 2024, held in San Francisco, California, from 10 to 12 September.",
+  2023: "The inaugural GraphQLConf brought the GraphQL community together in California’s San Francisco Bay Area on 19–21 September 2023. Meet the speakers who took the stage at that first conference.",
+};
+
 export const conferencePage = (conference, name, year) => ({
   slug: `speakers/${conference}-${year}`,
   title: `${name} ${year}`,
   heading: { firstLine: name, secondLine: String(year) },
-  description: `Meet the speakers and explore talks from ${name} ${year}.`,
+  description:
+    (conference === "graphqlconf" ? graphQLConfDescriptions[year] : undefined) ??
+    `Meet the speakers and explore talks from ${name} ${year}.`,
   action: action("Browse talks", `/speakers/${conference}-${year}/?view=list`),
   parent: "speakers",
   mode: "grid",
 });
+
+export const graphQLDayPage = {
+  slug: "speakers/graphqlday",
+  title: "GraphQL Day 2026",
+  heading: { firstLine: "GraphQL Day", secondLine: "2026" },
+  description:
+    "GraphQL Days are community events hosted at FOST conferences around the world. Meet the speakers sharing what they've built, what they've learned and the questions they're still working on",
+  action: action("Browse talks", "/speakers/graphqlday/?view=list"),
+  parent: "speakers",
+  mode: "grid",
+};
 
 export const workingGroups = {
   "graphql-wg": {
