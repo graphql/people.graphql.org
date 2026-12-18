@@ -1,5 +1,6 @@
 ---
 import styles from "./SocialLink.module.css";
+import { socialIconNames } from "../lib/social-links";
 interface Props {
   url: string;
   label: string;
@@ -16,6 +17,7 @@ const { url, label, text, icon, appearance = "story" } = Astro.props;
   target="_blank"
   rel="noopener noreferrer"
   aria-label={`${label}: ${text}`}
+  title={icon ? socialIconNames[icon] ?? label : label}
 >
   {icon && (
     <span

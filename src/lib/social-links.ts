@@ -4,6 +4,7 @@ export const websitePlatforms = new Set([
   "hashnode",
   "substack",
   "medium",
+  "podcast",
 ]);
 
 export const socialIcons: Record<string, string> = {
@@ -19,4 +20,18 @@ export const socialIcons: Record<string, string> = {
   hashnode: "hashnode",
   substack: "substack",
   medium: "medium",
+};
+
+export const socialIconNames: Record<string, string> = {
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  twitter: "X",
+  bluesky: "Bluesky",
+  threads: "Threads",
+  youtube: "YouTube",
+  globe: "Personal Website",
+  podcast: "Podcast",
+  hashnode: "Hashnode",
+  substack: "Substack",
+  medium: "Medium",
 };
