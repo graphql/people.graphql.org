@@ -1,0 +1,164 @@
+{
+  "name": "GraphQL Day Paris",
+  "url": "https://www.graphql.day/2025",
+  "bios": {
+    "vliegveld5": "An Ngo is a Lead Engineer & GraphQL Stewardship core member at bol - the largest ecommerce in NL & BE. A GraphQL enthusiast since 2019 and organiser of GraphQL events.",
+    "benjie": "A \"community-funded open source maintainer,\" Benjie dedicates much of his time to open source, made possible by sponsorship from appreciative and forward-thinking individuals and organizations. Often found helping contributors advance proposals and instrumental in many key GraphQL advancements and initiatives, Benjie is proud to help guide GraphQL into the future as a member of the Technical Steering Committee.",
+    "nithin-kumar-b": "Hi, I’m Nithin, a Founding Engineer at WunderGraph. I love to build beautifully designed products with a strong focus on collaboration. I like to get creative with even the boring pieces of tech. At WunderGraph, I’ve helped build systems that facilitate GraphQL Federation  and Collaborative API design. I'm proud to have companies like eBay, Paramount and Soundcloud use the tech that I have built with my amazing team!",
+    "spyl94": "Co-founder & CTO @Billy acquired by Pennylane - GraphQL teacher",
+    "michaelstaib": "Michael Staib is a member of the GraphQL Technical Steering Committee, a Microsoft MVP, and co-founder of ChilliCream, a company dedicated to building world-class GraphQL developer tooling.\n\nLearn more about ChilliCream at chillicream.com",
+    "benjamin-coenen": "Staff Engineer working at Apollo GraphQL on the router mainly on topics like caching, telemetry, subscription and GraphQL execution. I'm a Rust lover and I'm always trying to improve myself and contribute to the open source community. Former active contributor of Rust analyzer, the Rust LSP.",
+    "matthias-le-brun": "frontend engineer, ai hater, chief shitpost officer",
+    "alessandro-pagnin": "Alessandro is a passionate developer — curious, creative, and always evolving. At WunderGraph, he focuses on customer support and contributes to Cosmo Streams (aka Event-Driven Federated Subscriptions, EDFS)",
+    "vanessamj99": "Vanessa Johnson is a software engineer with an entrepreneurial spirit and a flair for interweaving function and accessibility into everyday projects. She currently works as an Android engineer to help bring your favorite puzzles to life as part of the New York Times games app development team. When she isn’t busy traveling the globe and giving talks at national/international conferences, she can be found playing basketball or binging horror movies with her best friend.",
+    "jonathanrainer": "I'm Jonathan Rainer and I've worked at several companies since joining the industry in 2019. I started working on High Performance Java at Anaplan, before moving to designing Rust Operators in Kubernetes to power Anaplan's Full Model Load Tool. I then moved to Monzo where I worked on their Data Engineering team and joined Apollo GraphQL in 2024 where I've been developing the Apollo GraphOS Operator and working on the Rover CLI.\n\nIn my spare time I'm a keen runner and plan on entering a half marathon soon as well as being a podcast host of Look Into My Eyes, a podcast that analyses the Demon Headmaster series of children's books and TV adaptations.",
+    "ivangoncharov": "Ivan has been active in the GraphQL community since its early days and is currently a member of the GraphQL Technical Steering Committee."
+  },
+  "sessions": [
+    {
+      "id": "1",
+      "name": "GraphQL: Untangling under- and overfetching problem at the largest e-commerce in NL/BE",
+      "url": "https://www.graphql.day/2025/schedule/1",
+      "event_start": "2025-12-11T09:15:00+01:00",
+      "event_end": "2025-12-11T09:40:00+01:00",
+      "speakers": [
+        "vliegveld5"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "We'll dive deeper into the concept of the under- and overfetching problems. How GraphQL solves this for us in our organisation at bol, the largest ecommerce of The Netherlands and Belgium. How we entangled our service landscape from the under- and overfetching problem - not only technically but also how GraphQL massively improves our innovation speed and creates an effective WoW in our organisation.\n\nDuring this talk we'll share concrete examples of the under- and overfetching problems in our service landscape and organisation, and how we solved them."
+    },
+    {
+      "id": "2",
+      "name": "Grafast: A Declarative Solution to GraphQL's Execution Woes",
+      "url": "https://www.graphql.day/2025/schedule/2",
+      "event_start": "2025-12-11T09:45:00+01:00",
+      "event_end": "2025-12-11T10:10:00+01:00",
+      "speakers": [
+        "benjie"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "Introducing Grafast: a new approach to GraphQL execution, enabling engineers to build next-level efficiency into new or existing GraphQL APIs. This declarative approach to execution eliminates the many pitfalls of traditional resolvers and optimizes communications with your business logic. This is achieved through understanding the request's full data requirements and planning the best batched execution strategy before requesting anything from the business logic. This decoupling of data fetching from the GraphQL request shape results in fewer and more efficient operations against your backend services and data sources, eliminating both over- and under-fetching on the backend along with deduplication of redundant work, leading to reduced operational costs and delightful user experiences! A passion project of a founding GraphQL TSC member, this MIT-licensed open source technology has already been in production at a number of companies for over a year!"
+    },
+    {
+      "id": "3",
+      "name": "Introducing Fission: The Intent-first Approach to Schema Design and Microservice Governance",
+      "url": "https://www.graphql.day/2025/schedule/3",
+      "event_start": "2025-12-11T10:15:00+01:00",
+      "event_end": "2025-12-11T10:40:00+01:00",
+      "speakers": [
+        "nithin-kumar-b",
+        "jensneuse"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "In today's complex microservice architectures, building cohesive APIs often feels like assembling a puzzle without seeing the complete picture. Traditional bottom-up approaches lead to fragmented schemas and governance challenges. This talk introduces Fission, a paradigm-shifting methodology that flips GraphQL Federation on its head.\n\nRather than building individual service schemas in isolation, Fission employs an intent-first approach where teams collaboratively design the ideal schema based on concrete use cases. This top-down methodology enables developers to create APIs that truly reflect business requirements while maintaining clean service boundaries.\n\nWe'll demonstrate how Fission abstracts away the complexities of federation, facilitates real-time schema collaboration, and introduces a governance model that evolves naturally with your architecture. Join us to discover how you can design like a monolith while implementing in a microservice architecture, all without sacrificing developer autonomy or API coherence."
+    },
+    {
+      "id": "5",
+      "name": "Features You May Not Be Using (But Will Love)",
+      "url": "https://www.graphql.day/2025/schedule/5",
+      "event_start": "2025-12-11T11:00:00+01:00",
+      "event_end": "2025-12-11T11:25:00+01:00",
+      "speakers": [
+        "spyl94"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "We all know queries, mutations, and resolvers—but GraphQL has many other features. This session explores techniques you may not be using yet and will likely love once you do: directive‑driven concerns (auth, caching, validation) ; custom scalars that enforce domain rules at the schema edge; cursor‑based pagination that scales predictably; and thoughtful use of introspection. We’ll also cover designing stable, globally unique IDs that power robust cache keys."
+    },
+    {
+      "id": "6",
+      "name": "From Isolated Services to Agentic Platforms",
+      "url": "https://www.graphql.day/2025/schedule/6",
+      "event_start": "2025-12-11T11:30:00+01:00",
+      "event_end": "2025-12-11T11:55:00+01:00",
+      "speakers": [
+        "michaelstaib",
+        "pascalsenn"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "Enterprises often evolve into digital archipelagos where each department becomes its own island of data, disconnected yet dependent. What if we could turn these silos into a living ecosystem of collaboration and intelligence? In this talk, we explore how we can transform isolated services into interconnected, agentic platforms where data, APIs, and AI agents work together to power the modern enterprise. Join us for this hands-on deep dive and see how the future of connected systems is being built today."
+    },
+    {
+      "id": "7",
+      "name": "Unlocking Performance with Response Caching",
+      "url": "https://www.graphql.day/2025/schedule/7",
+      "event_start": "2025-12-11T12:00:00+01:00",
+      "event_end": "2025-12-11T12:25:00+01:00",
+      "speakers": [
+        "benjamin-coenen"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "This talk reveals how unlocking cache benefits is now just a directive away: enable caching at the supergraph level, without touching your subgraph code. Take advantage of flexible surrogate cache keys for more granular invalidations, and enjoy instant improvements to performance and consistency across your federated graph without major architecture changes required.\nDebugging and operations become a breeze with the new cache debugger right inside Apollo Sandbox, enabling clear insights into cache behavior and hit rates. Deepened observability is built in, with expanded metrics and distributed tracing so you can understand, optimize, and trust your caching layer. When it comes to invalidation, it supports more complex invalidation scenarios—ensuring your data is always fresh and reliable.\nLearn how Apollo's latest caching rewrite offers a seamless path to higher performance, less backend load, and the observability teams need."
+    },
+    {
+      "id": "8",
+      "name": "GraphQL, Pothos & SQLite: a perfect match",
+      "url": "https://www.graphql.day/2025/schedule/8",
+      "event_start": "2025-12-11T12:30:00+01:00",
+      "event_end": "2025-12-11T12:55:00+01:00",
+      "speakers": [
+        "matthias-le-brun"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "we'll explore how GraphQL and SQLite give us a strong foundation for building production applications that are performant while addressing most of the usual GraphQL hiccups. we'll also dive on dramatically improving the DX of building a GraphQL server using Pothos."
+    },
+    {
+      "id": "10",
+      "name": "An Eventful Journey: Building Federated GraphQL Subscriptions",
+      "url": "https://www.graphql.day/2025/schedule/10",
+      "event_start": "2025-12-11T14:00:00+01:00",
+      "event_end": "2025-12-11T14:25:00+01:00",
+      "speakers": [
+        "alessandro-pagnin"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "Real-time APIs are powerful - but making them work across a federated GraphQL architecture can quickly become a tangle of duplicated logic, performance bottlenecks, and inconsistent data. In this talk, we'll share how we evolved our GraphQL Federation from per-service subscription handling to a model where the federation gateway connects directly to an event system. This shift simplified the whole architecture and unlocked new ways to deliver consistent, scalable real-time updates across distributed microservices.\n\nYou'll learn:\n\n- How to design federated subscriptions that scale across services and teams\n- Practical strategies for dealing with eventual consistency and data freshness\n- Techniques to overcome performance bottlenecks like \"thundering herd\"\n- Advantages from running this architecture in production at scale\n\nWhether you're designing your first federated GraphQL system or evolving one already in production, this session will help you rethink how event-driven patterns can make real-time APIs simpler, faster, and more resilient."
+    },
+    {
+      "id": "11",
+      "name": "What if Your API Spoke Accessibility?",
+      "url": "https://www.graphql.day/2025/schedule/11",
+      "event_start": "2025-12-11T14:30:00+01:00",
+      "event_end": "2025-12-11T14:55:00+01:00",
+      "speakers": [
+        "vanessamj99"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "Accessibility is too often added late in the UI layer, leading to inconsistent user experiences. This talk shows how to embed accessibility metadata directly in GraphQL schemas so developers can deliver accessible defaults to Android, iOS, and web clients from day one."
+    },
+    {
+      "id": "12",
+      "name": "GraphOps: Bringing DevOps to GraphQL with the Apollo GraphOS Operator",
+      "url": "https://www.graphql.day/2025/schedule/12",
+      "event_start": "2025-12-11T15:00:00+01:00",
+      "event_end": "2025-12-11T15:25:00+01:00",
+      "speakers": [
+        "jonathanrainer"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "GraphQL Federation, having multiple GraphQL services accessible via a single endpoint, is transformative for enterprises. Modular schema, decoupled deployments, and a clear ownership model can accelerate delivery by orders of magnitude. However, rolling out Federated GraphQL at scale comes with its own challenges, such as how to make deployments safe.\n\nThis talk will discuss the Apollo GraphOS Kubernetes Operator, a Kubernetes-native way for enterprises to manage GraphQL and Federation.  It will start with general Operator design principles and discuss how these principles were applied to the  Operator, so that it can address many different deployment strategiesuse-cases deployment architectures with multiple CustomResources. Attendees will also see how the Operator can perform safe deployments of GraphQL schema even in the face of a rollback.\n\nIn this talk, attendees will learn how combining GraphQL and DevOps can unlock the benefits of both approaches, all powered by the Apollo GraphOS Kubernetes Operator."
+    },
+    {
+      "id": "14",
+      "name": "Beyond SDL: Into the Wonderful World of Graphs",
+      "url": "https://www.graphql.day/2025/schedule/14",
+      "event_start": "2025-12-11T15:55:00+01:00",
+      "event_end": "2025-12-11T16:20:00+01:00",
+      "speakers": [
+        "ivangoncharov"
+      ],
+      "venue": "Aubepine 3/4",
+      "description": "GraphQL says “graph,” but SDL keeps us in text.\nIn this talk, we step beyond SDL into the wonderful world of graphs. I will show how layout choices affect readability and we explore why hierarchical (Sugiyama-style) diagrams can beat force-directed “hairballs.”\n\nDrawing on lessons from building GraphQL Voyager, I’ll share quick visual experiments and practical heuristics—simplifying connections, collapsing low-signal nodes, separating operation roots. I’ll also present emerging interactions for large, GitHub-scale schemas.\n\nYou’ll leave with a grounded view of the possibilities and limits of graph visualization, plus sneak peeks at new experiments I’m working on."
+    },
+    {
+      "id": "15",
+      "name": "Closing remarks",
+      "url": "https://www.graphql.day/2025/schedule/15",
+      "event_start": "2025-12-11T16:25:00+01:00",
+      "event_end": "2025-12-11T16:50:00+01:00",
+      "speakers": [
+        "martinbonnin"
+      ],
+      "venue": "Aubepine 3/4"
+    }
+  ]
+}

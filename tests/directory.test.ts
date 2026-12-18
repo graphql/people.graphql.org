@@ -10,32 +10,54 @@ import {
   memberships,
   pages,
   categoriesFor,
+  latestSpeakerBio,
 } from "../src/lib/directory.ts";
 const now = new Date("2026-10-08T12:00:00Z");
 const base = { person: "example", page: "wg/spec", label: "Specification WG" };
 
-test("GraphQL Day has one speaker category covering every city's speakers", () => {
-  const category = pageFor("speakers/graphqlday");
-  const subcategories = categoriesFor("speakers").sub;
-  assert.equal(category.title, "GraphQL Day 2026");
-  assert.deepEqual(
-    subcategories.filter((p) => p.slug.startsWith("speakers/graphqlday")),
-    [category],
+test("GraphQL Day categories include only the speakers and talks from their year", () => {
+  const categories = categoriesFor("speakers").sub.filter((page) =>
+    page.slug.startsWith("speakers/graphqlday"),
   );
-  assert.ok(subcategories.some((p) => p.slug.startsWith("speakers/graphqlconf-")));
-  const appearances = memberships.filter((m) =>
-    m.page.startsWith("speakers/graphqlday-"),
-  );
-  const entries = entriesFor(category);
-  assert.ok(appearances.length > 0);
-  assert.deepEqual(
-    entries.map((e) => e.slug).sort(),
-    [...new Set(appearances.map((m) => m.person))].sort(),
-  );
-  assert.deepEqual(
-    new Set(entries.flatMap((e) => e.memberships)),
-    new Set(appearances),
-  );
+  assert.deepEqual(categories.map((page) => page.title), [
+    "GraphQL Day 2026",
+    "GraphQL Day 2025",
+  ]);
+  for (const category of categories) {
+    const year = category.title.slice(-4);
+    const appearances = memberships.filter(
+      (m) => m.page.startsWith("speakers/graphqlday-") && m.talk?.date.startsWith(year),
+    );
+    const entries = entriesFor(category);
+    assert.ok(appearances.length > 0);
+    assert.deepEqual(
+      entries.map((e) => e.slug).sort(),
+      [...new Set(appearances.map((m) => m.person))].sort(),
+    );
+    assert.deepEqual(
+      new Set(entries.flatMap((e) => e.memberships)),
+      new Set(appearances),
+    );
+  }
+});
+
+test("speaker bios use the latest available source even within the same year", () => {
+  const sourceFor = (person: string) =>
+    latestSpeakerBio(memberships.filter((m) => m.person === person))?.source;
+  assert.equal(sourceFor("vanessamj99"), "GraphQL Day Paris 2025");
+  assert.equal(sourceFor("nithin-kumar-b"), "GraphQL Day Paris 2025");
+  assert.equal(sourceFor("benjie"), "GraphQLConf 2026");
+});
+
+test("Benjie’s Paris talk and GraphQLConf recording share one profile listing", () => {
+  const paris = entriesFor(pageFor("speakers/graphqlday-2025"));
+  const talk = paris.find((e) => e.slug === "benjie")?.memberships[0].talk;
+  assert.equal(talk?.url, "https://www.graphql.day/2025/schedule/2");
+  assert.ok(talk?.description);
+  assert.ok(memberships.some((m) =>
+    m.person === "benjie" && m.page === "speakers/graphqlconf-2026" &&
+    m.talk?.videoId && m.talk.groupId === talk.id
+  ));
 });
 
 test("David's repeated GraphQL Day talk keeps both profile locations and its shared group", () => {

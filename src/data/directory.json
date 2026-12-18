@@ -376,21 +376,6 @@
       "mode": "grid"
     },
     {
-      "slug": "speakers/graphqlday",
-      "title": "GraphQL Day 2026",
-      "heading": {
-        "firstLine": "GraphQL Day",
-        "secondLine": "2026"
-      },
-      "description": "GraphQL Days are community events hosted at FOST conferences around the world. Meet the speakers sharing what they've built, what they've learned and the questions they're still working on",
-      "action": {
-        "label": "Browse talks",
-        "href": "/speakers/graphqlday/?view=list"
-      },
-      "parent": "speakers",
-      "mode": "grid"
-    },
-    {
       "slug": "speakers/graphqlday-amsterdam-2026",
       "title": "GraphQL Day Amsterdam 2026",
       "heading": {
@@ -481,6 +466,21 @@
       "mode": "grid"
     },
     {
+      "slug": "speakers/graphqlday-paris-2025",
+      "title": "GraphQL Day Paris 2025",
+      "heading": {
+        "firstLine": "GraphQL Day Paris",
+        "secondLine": "2025"
+      },
+      "description": "Meet the speakers and explore talks from GraphQL Day Paris 2025.",
+      "action": {
+        "label": "Browse talks",
+        "href": "/speakers/graphqlday-paris-2025/?view=list"
+      },
+      "parent": "speakers/graphqlday-2025",
+      "mode": "grid"
+    },
+    {
       "slug": "speakers/graphqlday-singapore-2026",
       "title": "GraphQL Day Singapore 2026",
       "heading": {
@@ -493,6 +493,36 @@
         "href": "/speakers/graphqlday-singapore-2026/?view=list"
       },
       "parent": "speakers/graphqlday",
+      "mode": "grid"
+    },
+    {
+      "slug": "speakers/graphqlday",
+      "title": "GraphQL Day 2026",
+      "heading": {
+        "firstLine": "GraphQL Day",
+        "secondLine": "2026"
+      },
+      "description": "GraphQL Days are community events hosted at FOST conferences around the world. Meet the speakers sharing what they've built, what they've learned and the questions they're still working on",
+      "action": {
+        "label": "Browse talks",
+        "href": "/speakers/graphqlday/?view=list"
+      },
+      "parent": "speakers",
+      "mode": "grid"
+    },
+    {
+      "slug": "speakers/graphqlday-2025",
+      "title": "GraphQL Day 2025",
+      "heading": {
+        "firstLine": "GraphQL Day",
+        "secondLine": "2025"
+      },
+      "description": "The first GraphQL Day took place at FOST in Paris on 11 December 2025. Organised by the GraphQL community, it brought developers together to share what they’d learned about everything from making APIs more accessible to running GraphQL at scale.",
+      "action": {
+        "label": "Browse talks",
+        "href": "/speakers/graphqlday-2025/?view=list"
+      },
+      "parent": "speakers",
       "mode": "grid"
     }
   ],
@@ -745,6 +775,19 @@
       "organization": "Individual",
       "sourceIds": [
         "github:aleksandarsusnjar"
+      ]
+    },
+    "alessandro-pagnin": {
+      "name": "Alessandro Pagnin",
+      "organization": "WunderGraph",
+      "sourceIds": [
+        "graphqlday:alessandro-pagnin"
+      ],
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/alessandro-pagnin-1b6524121/"
+        }
       ]
     },
     "alessbell": {
@@ -1060,6 +1103,19 @@
         "github:benhead"
       ]
     },
+    "benjamin-coenen": {
+      "name": "Benjamin Coenen",
+      "organization": "Apollo GraphQL",
+      "sourceIds": [
+        "graphqlday:benjamin-coenen"
+      ],
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/coenenbenjamin/"
+        }
+      ]
+    },
     "benjaminjkraft": {
       "name": "Ben Kraft",
       "githubUsername": "benjaminjkraft",
@@ -1280,6 +1336,7 @@
     },
     "chanda-raj-kumar": {
       "name": "Chanda Raj Kumar",
+      "bioCreditName": "Raj Kumar",
       "avatarUrl": "/avatars/chanda-raj-kumar.jpg",
       "location": "India",
       "sourceIds": [
@@ -2684,6 +2741,18 @@
       "organization": "Apollo GraphQL",
       "sourceIds": [
         "speaker:matt1575"
+      ]
+    },
+    "matthias-le-brun": {
+      "name": "Matthias Le Brun",
+      "sourceIds": [
+        "graphqlday:matthias-le-brun"
+      ],
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/bloodyowl/"
+        }
       ]
     },
     "mauricio-montalvo": {
@@ -9887,7 +9956,8 @@
         "title": "Grafast: A Declarative Solution To GraphQL's Execution Woes",
         "date": "2026-05-20",
         "id": "4173396a76b0052395608ef918aacdbf",
-        "videoId": "kbx-yYM1SQE"
+        "videoId": "kbx-yYM1SQE",
+        "groupId": "graphqlday-paris-2025-2"
       }
     },
     {
@@ -15754,6 +15824,7 @@
       "person": "michaelstaib",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "Michael is a member of the GraphQL Technical Steering Committee, a Microsoft MVP, and Co-Founder and CEO of ChilliCream. He is the creator of Hot Chocolate, a widely used GraphQL server and client platform for .NET, and one of the authors of the Composite Schema specification. Michael works closely with companies to design scalable GraphQL architectures and is actively shaping the future of GraphQL through open source and standards work.",
       "talk": {
         "title": "Closing the Loop: How GraphQL Gives Coding Agents Eyes on What Actually Matters",
         "date": "2026-08-19",
@@ -15768,6 +15839,7 @@
       "person": "santhosh-jose",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "Product Head for APIs, AI, Data and Shipboard systems.",
       "talk": {
         "title": "REST in Peace? GraphQL vs REST in the Age of Agentic AI",
         "date": "2026-08-19",
@@ -15796,6 +15868,7 @@
       "person": "yogeshnikam671",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "I am a full stack software developer currently working at Specmatic.",
       "talk": {
         "title": "A Mock Is a Promise: Making GraphQL Mocks Enforceable",
         "date": "2026-08-19",
@@ -15810,6 +15883,7 @@
       "person": "nithin-kumar-b",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "Hi, I’m Nithin, a Founding Engineer at WunderGraph. I love to build beautifully designed products with a strong focus on collaboration. I like to get creative with even the boring pieces of tech. At WunderGraph, I’ve helped build systems that facilitate GraphQL Federation  and Collaborative API design. I have given a talk at API Days Paris / GraphQL Day. I'm proud to have companies like eBay, Paramount and Soundcloud use the tech that I have built with my amazing team!",
       "talk": {
         "title": "Human in the Loop: Governing API Evolution in the Age of Agents",
         "date": "2026-08-19",
@@ -15824,6 +15898,7 @@
       "person": "shriya-chauhan",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "Shriya is a Software Engineer at Red Hat and a Google Summer of Code 2025 contributor with AsyncAPI. A public speaker, open-source contributor, and Women in API community champion in India, Shriya actively works towards making tech more accessible and inclusive. She enjoys exploring developer communities, speaking at events, and contributing to conversations around cloud native technologies, APIs, and modern software engineering.",
       "talk": {
         "title": "Just Ask: Building a Natural Language GraphQL Agent from the Graph You Already Have (the Easy Way)",
         "date": "2026-08-19",
@@ -15838,6 +15913,7 @@
       "person": "vyshnavi-devi",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "I am working as a full time AI Engineer at Snaphomz and am a final-year Computer Science student, with a strong focus on building practical, real-world applications. I’ve primarily worked with the MERN stack and have been exploring how modern backend systems can be designed to be more efficient, scalable, and developer-friendly. Recently, I’ve been particularly interested in GraphQL and how it can go beyond just data fetching to enable more meaningful and intelligent APIs. Through my projects and internship experience, I enjoy experimenting with new ideas, especially at the intersection of backend systems and emerging technologies like AI.",
       "talk": {
         "title": "Evolving GraphQL: Designing APIs That Deliver Insights with Intelligent Resolvers",
         "date": "2026-08-19",
@@ -15852,6 +15928,7 @@
       "person": "chanda-raj-kumar",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "Leader of GraphQL Hyderabad | Community Ambassador | Assistant Professor passionate about GraphQL, MongoDB, AI, and developer communities. Organizing workshops, meetups, and hands-on learning initiatives to empower students and developers through modern technologies.",
       "talk": {
         "title": "Evolving GraphQL: Designing APIs That Deliver Insights with Intelligent Resolvers",
         "date": "2026-08-19",
@@ -15866,6 +15943,7 @@
       "person": "akshay-n-shaju",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "I am a results-driven software engineering professional with 10 years of experience spanning backend engineering, platform development, cloud-native systems, API management, and security-focused solutions. I bring strong expertise in designing and delivering scalable, high-performance applications across modern architectures, including microservices, distributed systems, and cloud platforms. Currently, I work as a Senior Engineer at IBM, where I contribute to the design, implementation, and evolution of key capabilities in API Connect, API Connect for GraphQL, and API Security. My work focuses on building secure, scalable, and developer-friendly platforms that help organisations manage and expose APIs reliably across enterprise environments.",
       "talk": {
         "title": "Ask, Don't Fetch: Why GraphQL + MCP Is the Native Language of AI Agents",
         "date": "2026-08-19",
@@ -15880,6 +15958,7 @@
       "person": "akhil-muralidharan",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "I am currently working as an Advisory software engineer at IBM, where I lead a team that works on APIConnect on AWS. My focus is on building and managing APIs on cloud and develop secure, scalable API management platform that help businesses expose their services in a reliable and developer-friendly way. With over 13 years of experience in software development, I have worked across multiple industries including API Management, data lake systems, marketing platforms, networking solutions, and customer management systems. Over the years, I have taken up different roles—developer, designer, and now leading teams—always staying hands-on and close to the technology. I’ve been part of cloud and large transformation projects and have worked closely with global teams. I believe in keeping things simple, building solutions that last, and ensuring that APIs are not just functional but also easy to use and maintain.",
       "talk": {
         "title": "Ask, Don't Fetch: Why GraphQL + MCP Is the Native Language of AI Agents",
         "date": "2026-08-19",
@@ -15894,6 +15973,7 @@
       "person": "dinoy-raj-k",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "Dinoy Raj is a Product Engineer and Android specialist with a deep focus on building scalable, high-performance mobile experiences using Kotlin and Jetpack Compose. Currently at Strollby, he architects multi-module B2B and B2C travel applications, specializing in unified design systems and complex booking infrastructures. Recognized as one of the most active speakers of 2025 on Sessionize ranking in the top 3% of 71,000+ speakers globally Dinoy is a frequent face at international conferences. He has shared his expertise on On-Device AI, custom launchers, and modern Android architecture at Droidcon Abu Dhabi ’25, Droidcon Uganda '25, DevFest Dubai ’25, DevFest Mumbai ’25. Dinoy will be also Speaking at FOSSASIA 2026.",
       "talk": {
         "title": "Streaming the Graph: Architecting Flow-Based Progressive Hydration in Android",
         "date": "2026-08-19",
@@ -15907,6 +15987,7 @@
       "person": "nachiket-zadap",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "Results-driven Software Quality Assurance Engineer with a strong background in test automation, AWS Cloud, and Agile methodologies. Proven expertise in designing and developing test automation scenarios using Selenium Webdriver, ensuring end-to-end quality assurance for applications hosted on AWS Cloud. Skilled in collaborating with cross-functional teams, including business analysts and development teams, to effectively test various software. Experienced in automating Rest API test cases using Rest Assured Framework, creating end-to-end automation workflows encompassing UI and Rest API testing.",
       "talk": {
         "title": "Functional Testing of GraphQL APIs: Simple Checks That Catch Real Bugs",
         "date": "2026-08-19",
@@ -15921,6 +16002,7 @@
       "person": "mahima-malhotra",
       "page": "speakers/graphqlday-bengaluru-2026",
       "label": "GraphQL Day Bengaluru 2026",
+      "about": "Hi, I'm Mahima Malhotra, currently working as a Software Quality Engineer . I have over 7+ years of experience in Quality Assurance, during which I have worked across multiple domains and gained expertise in various testing tools and technologies, including Java, Python, Selenium,  Playwright, Rest Assured, and JMeter. In the era of AI, I decided not to be left behind—so I've been exploring AI Agents, MCP, and Evaluations.",
       "talk": {
         "title": "Functional Testing of GraphQL APIs: Simple Checks That Catch Real Bugs",
         "date": "2026-08-19",
@@ -16306,6 +16388,198 @@
         "groupId": "graphqlday-paris-2026-1eee12bd-0f13-4c00-8a60-404ee14ff76f",
         "url": "https://graphql.org/day/2026/paris/talks/1eee12bd-0f13-4c00-8a60-404ee14ff76f/",
         "description": "I will talk about \"pioneer phase\" of GraphQL adoption at HEMA and using AWS AppSync for the composable commerce migration, where I will share the raw and honest lessons learned when introducing a new tech stack to a 100-year-old Dutch icon."
+      }
+    },
+    {
+      "person": "vliegveld5",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "An Ngo is a Lead Engineer & GraphQL Stewardship core member at bol - the largest ecommerce in NL & BE. A GraphQL enthusiast since 2019 and organiser of GraphQL events.",
+      "talk": {
+        "title": "GraphQL: Untangling under- and overfetching problem at the largest e-commerce in NL/BE",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-1",
+        "groupId": "graphqlday-paris-2025-1",
+        "url": "https://www.graphql.day/2025/schedule/1",
+        "description": "We'll dive deeper into the concept of the under- and overfetching problems. How GraphQL solves this for us in our organisation at bol, the largest ecommerce of The Netherlands and Belgium. How we entangled our service landscape from the under- and overfetching problem - not only technically but also how GraphQL massively improves our innovation speed and creates an effective WoW in our organisation.\n\nDuring this talk we'll share concrete examples of the under- and overfetching problems in our service landscape and organisation, and how we solved them."
+      }
+    },
+    {
+      "person": "benjie",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "A \"community-funded open source maintainer,\" Benjie dedicates much of his time to open source, made possible by sponsorship from appreciative and forward-thinking individuals and organizations. Often found helping contributors advance proposals and instrumental in many key GraphQL advancements and initiatives, Benjie is proud to help guide GraphQL into the future as a member of the Technical Steering Committee.",
+      "talk": {
+        "title": "Grafast: A Declarative Solution to GraphQL's Execution Woes",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-2",
+        "groupId": "graphqlday-paris-2025-2",
+        "url": "https://www.graphql.day/2025/schedule/2",
+        "description": "Introducing Grafast: a new approach to GraphQL execution, enabling engineers to build next-level efficiency into new or existing GraphQL APIs. This declarative approach to execution eliminates the many pitfalls of traditional resolvers and optimizes communications with your business logic. This is achieved through understanding the request's full data requirements and planning the best batched execution strategy before requesting anything from the business logic. This decoupling of data fetching from the GraphQL request shape results in fewer and more efficient operations against your backend services and data sources, eliminating both over- and under-fetching on the backend along with deduplication of redundant work, leading to reduced operational costs and delightful user experiences! A passion project of a founding GraphQL TSC member, this MIT-licensed open source technology has already been in production at a number of companies for over a year!"
+      }
+    },
+    {
+      "person": "nithin-kumar-b",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "Hi, I’m Nithin, a Founding Engineer at WunderGraph. I love to build beautifully designed products with a strong focus on collaboration. I like to get creative with even the boring pieces of tech. At WunderGraph, I’ve helped build systems that facilitate GraphQL Federation  and Collaborative API design. I'm proud to have companies like eBay, Paramount and Soundcloud use the tech that I have built with my amazing team!",
+      "talk": {
+        "title": "Introducing Fission: The Intent-first Approach to Schema Design and Microservice Governance",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-3",
+        "groupId": "graphqlday-paris-2025-3",
+        "url": "https://www.graphql.day/2025/schedule/3",
+        "description": "In today's complex microservice architectures, building cohesive APIs often feels like assembling a puzzle without seeing the complete picture. Traditional bottom-up approaches lead to fragmented schemas and governance challenges. This talk introduces Fission, a paradigm-shifting methodology that flips GraphQL Federation on its head.\n\nRather than building individual service schemas in isolation, Fission employs an intent-first approach where teams collaboratively design the ideal schema based on concrete use cases. This top-down methodology enables developers to create APIs that truly reflect business requirements while maintaining clean service boundaries.\n\nWe'll demonstrate how Fission abstracts away the complexities of federation, facilitates real-time schema collaboration, and introduces a governance model that evolves naturally with your architecture. Join us to discover how you can design like a monolith while implementing in a microservice architecture, all without sacrificing developer autonomy or API coherence."
+      }
+    },
+    {
+      "person": "jensneuse",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "talk": {
+        "title": "Introducing Fission: The Intent-first Approach to Schema Design and Microservice Governance",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-3",
+        "groupId": "graphqlday-paris-2025-3",
+        "url": "https://www.graphql.day/2025/schedule/3",
+        "description": "In today's complex microservice architectures, building cohesive APIs often feels like assembling a puzzle without seeing the complete picture. Traditional bottom-up approaches lead to fragmented schemas and governance challenges. This talk introduces Fission, a paradigm-shifting methodology that flips GraphQL Federation on its head.\n\nRather than building individual service schemas in isolation, Fission employs an intent-first approach where teams collaboratively design the ideal schema based on concrete use cases. This top-down methodology enables developers to create APIs that truly reflect business requirements while maintaining clean service boundaries.\n\nWe'll demonstrate how Fission abstracts away the complexities of federation, facilitates real-time schema collaboration, and introduces a governance model that evolves naturally with your architecture. Join us to discover how you can design like a monolith while implementing in a microservice architecture, all without sacrificing developer autonomy or API coherence."
+      }
+    },
+    {
+      "person": "spyl94",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "Co-founder & CTO @Billy acquired by Pennylane - GraphQL teacher",
+      "talk": {
+        "title": "Features You May Not Be Using (But Will Love)",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-5",
+        "groupId": "graphqlday-paris-2025-5",
+        "url": "https://www.graphql.day/2025/schedule/5",
+        "description": "We all know queries, mutations, and resolvers—but GraphQL has many other features. This session explores techniques you may not be using yet and will likely love once you do: directive‑driven concerns (auth, caching, validation) ; custom scalars that enforce domain rules at the schema edge; cursor‑based pagination that scales predictably; and thoughtful use of introspection. We’ll also cover designing stable, globally unique IDs that power robust cache keys."
+      }
+    },
+    {
+      "person": "michaelstaib",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "Michael Staib is a member of the GraphQL Technical Steering Committee, a Microsoft MVP, and co-founder of ChilliCream, a company dedicated to building world-class GraphQL developer tooling.\n\nLearn more about ChilliCream at chillicream.com",
+      "talk": {
+        "title": "From Isolated Services to Agentic Platforms",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-6",
+        "groupId": "graphqlday-paris-2025-6",
+        "url": "https://www.graphql.day/2025/schedule/6",
+        "description": "Enterprises often evolve into digital archipelagos where each department becomes its own island of data, disconnected yet dependent. What if we could turn these silos into a living ecosystem of collaboration and intelligence? In this talk, we explore how we can transform isolated services into interconnected, agentic platforms where data, APIs, and AI agents work together to power the modern enterprise. Join us for this hands-on deep dive and see how the future of connected systems is being built today."
+      }
+    },
+    {
+      "person": "pascalsenn",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "talk": {
+        "title": "From Isolated Services to Agentic Platforms",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-6",
+        "groupId": "graphqlday-paris-2025-6",
+        "url": "https://www.graphql.day/2025/schedule/6",
+        "description": "Enterprises often evolve into digital archipelagos where each department becomes its own island of data, disconnected yet dependent. What if we could turn these silos into a living ecosystem of collaboration and intelligence? In this talk, we explore how we can transform isolated services into interconnected, agentic platforms where data, APIs, and AI agents work together to power the modern enterprise. Join us for this hands-on deep dive and see how the future of connected systems is being built today."
+      }
+    },
+    {
+      "person": "benjamin-coenen",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "Staff Engineer working at Apollo GraphQL on the router mainly on topics like caching, telemetry, subscription and GraphQL execution. I'm a Rust lover and I'm always trying to improve myself and contribute to the open source community. Former active contributor of Rust analyzer, the Rust LSP.",
+      "talk": {
+        "title": "Unlocking Performance with Response Caching",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-7",
+        "groupId": "graphqlday-paris-2025-7",
+        "url": "https://www.graphql.day/2025/schedule/7",
+        "description": "This talk reveals how unlocking cache benefits is now just a directive away: enable caching at the supergraph level, without touching your subgraph code. Take advantage of flexible surrogate cache keys for more granular invalidations, and enjoy instant improvements to performance and consistency across your federated graph without major architecture changes required.\nDebugging and operations become a breeze with the new cache debugger right inside Apollo Sandbox, enabling clear insights into cache behavior and hit rates. Deepened observability is built in, with expanded metrics and distributed tracing so you can understand, optimize, and trust your caching layer. When it comes to invalidation, it supports more complex invalidation scenarios—ensuring your data is always fresh and reliable.\nLearn how Apollo's latest caching rewrite offers a seamless path to higher performance, less backend load, and the observability teams need."
+      }
+    },
+    {
+      "person": "matthias-le-brun",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "frontend engineer, ai hater, chief shitpost officer",
+      "talk": {
+        "title": "GraphQL, Pothos & SQLite: a perfect match",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-8",
+        "groupId": "graphqlday-paris-2025-8",
+        "url": "https://www.graphql.day/2025/schedule/8",
+        "description": "we'll explore how GraphQL and SQLite give us a strong foundation for building production applications that are performant while addressing most of the usual GraphQL hiccups. we'll also dive on dramatically improving the DX of building a GraphQL server using Pothos."
+      }
+    },
+    {
+      "person": "alessandro-pagnin",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "Alessandro is a passionate developer — curious, creative, and always evolving. At WunderGraph, he focuses on customer support and contributes to Cosmo Streams (aka Event-Driven Federated Subscriptions, EDFS)",
+      "talk": {
+        "title": "An Eventful Journey: Building Federated GraphQL Subscriptions",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-10",
+        "groupId": "graphqlday-paris-2025-10",
+        "url": "https://www.graphql.day/2025/schedule/10",
+        "description": "Real-time APIs are powerful - but making them work across a federated GraphQL architecture can quickly become a tangle of duplicated logic, performance bottlenecks, and inconsistent data. In this talk, we'll share how we evolved our GraphQL Federation from per-service subscription handling to a model where the federation gateway connects directly to an event system. This shift simplified the whole architecture and unlocked new ways to deliver consistent, scalable real-time updates across distributed microservices.\n\nYou'll learn:\n\n- How to design federated subscriptions that scale across services and teams\n- Practical strategies for dealing with eventual consistency and data freshness\n- Techniques to overcome performance bottlenecks like \"thundering herd\"\n- Advantages from running this architecture in production at scale\n\nWhether you're designing your first federated GraphQL system or evolving one already in production, this session will help you rethink how event-driven patterns can make real-time APIs simpler, faster, and more resilient."
+      }
+    },
+    {
+      "person": "vanessamj99",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "Vanessa Johnson is a software engineer with an entrepreneurial spirit and a flair for interweaving function and accessibility into everyday projects. She currently works as an Android engineer to help bring your favorite puzzles to life as part of the New York Times games app development team. When she isn’t busy traveling the globe and giving talks at national/international conferences, she can be found playing basketball or binging horror movies with her best friend.",
+      "talk": {
+        "title": "What if Your API Spoke Accessibility?",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-11",
+        "groupId": "graphqlday-paris-2025-11",
+        "url": "https://www.graphql.day/2025/schedule/11",
+        "description": "Accessibility is too often added late in the UI layer, leading to inconsistent user experiences. This talk shows how to embed accessibility metadata directly in GraphQL schemas so developers can deliver accessible defaults to Android, iOS, and web clients from day one."
+      }
+    },
+    {
+      "person": "jonathanrainer",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "I'm Jonathan Rainer and I've worked at several companies since joining the industry in 2019. I started working on High Performance Java at Anaplan, before moving to designing Rust Operators in Kubernetes to power Anaplan's Full Model Load Tool. I then moved to Monzo where I worked on their Data Engineering team and joined Apollo GraphQL in 2024 where I've been developing the Apollo GraphOS Operator and working on the Rover CLI.\n\nIn my spare time I'm a keen runner and plan on entering a half marathon soon as well as being a podcast host of Look Into My Eyes, a podcast that analyses the Demon Headmaster series of children's books and TV adaptations.",
+      "talk": {
+        "title": "GraphOps: Bringing DevOps to GraphQL with the Apollo GraphOS Operator",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-12",
+        "groupId": "graphqlday-paris-2025-12",
+        "url": "https://www.graphql.day/2025/schedule/12",
+        "description": "GraphQL Federation, having multiple GraphQL services accessible via a single endpoint, is transformative for enterprises. Modular schema, decoupled deployments, and a clear ownership model can accelerate delivery by orders of magnitude. However, rolling out Federated GraphQL at scale comes with its own challenges, such as how to make deployments safe.\n\nThis talk will discuss the Apollo GraphOS Kubernetes Operator, a Kubernetes-native way for enterprises to manage GraphQL and Federation.  It will start with general Operator design principles and discuss how these principles were applied to the  Operator, so that it can address many different deployment strategiesuse-cases deployment architectures with multiple CustomResources. Attendees will also see how the Operator can perform safe deployments of GraphQL schema even in the face of a rollback.\n\nIn this talk, attendees will learn how combining GraphQL and DevOps can unlock the benefits of both approaches, all powered by the Apollo GraphOS Kubernetes Operator."
+      }
+    },
+    {
+      "person": "ivangoncharov",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "about": "Ivan has been active in the GraphQL community since its early days and is currently a member of the GraphQL Technical Steering Committee.",
+      "talk": {
+        "title": "Beyond SDL: Into the Wonderful World of Graphs",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-14",
+        "groupId": "graphqlday-paris-2025-14",
+        "url": "https://www.graphql.day/2025/schedule/14",
+        "description": "GraphQL says “graph,” but SDL keeps us in text.\nIn this talk, we step beyond SDL into the wonderful world of graphs. I will show how layout choices affect readability and we explore why hierarchical (Sugiyama-style) diagrams can beat force-directed “hairballs.”\n\nDrawing on lessons from building GraphQL Voyager, I’ll share quick visual experiments and practical heuristics—simplifying connections, collapsing low-signal nodes, separating operation roots. I’ll also present emerging interactions for large, GitHub-scale schemas.\n\nYou’ll leave with a grounded view of the possibilities and limits of graph visualization, plus sneak peeks at new experiments I’m working on."
+      }
+    },
+    {
+      "person": "martinbonnin",
+      "page": "speakers/graphqlday-paris-2025",
+      "label": "GraphQL Day Paris 2025",
+      "talk": {
+        "title": "Closing remarks",
+        "date": "2025-12-11",
+        "id": "graphqlday-paris-2025-15",
+        "groupId": "graphqlday-paris-2025-15",
+        "url": "https://www.graphql.day/2025/schedule/15"
       }
     },
     {

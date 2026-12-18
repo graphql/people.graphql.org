@@ -134,15 +134,26 @@ export const conferencePage = (conference, name, year) => ({
   mode: "grid",
 });
 
-export const graphQLDayPage = {
-  slug: "speakers/graphqlday",
-  title: "GraphQL Day 2026",
-  heading: { firstLine: "GraphQL Day", secondLine: "2026" },
-  description:
+const graphQLDayDescriptions = {
+  2025:
+    "The first GraphQL Day took place at FOST in Paris on 11 December 2025. Organised by the GraphQL community, it brought developers together to share what they’d learned about everything from making APIs more accessible to running GraphQL at scale.",
+  2026:
     "GraphQL Days are community events hosted at FOST conferences around the world. Meet the speakers sharing what they've built, what they've learned and the questions they're still working on",
-  action: action("Browse talks", "/speakers/graphqlday/?view=list"),
-  parent: "speakers",
-  mode: "grid",
+};
+
+export const graphQLDayPage = (year) => {
+  // Keep existing links to the original 2026 directory working.
+  const slug = year === "2026" ? "speakers/graphqlday" : `speakers/graphqlday-${year}`;
+  return {
+    slug,
+    title: `GraphQL Day ${year}`,
+    heading: { firstLine: "GraphQL Day", secondLine: String(year) },
+    description: graphQLDayDescriptions[year] ??
+      `Meet the speakers and explore talks from GraphQL Day ${year}.`,
+    action: action("Browse talks", `/${slug}/?view=list`),
+    parent: "speakers",
+    mode: "grid",
+  };
 };
 
 export const workingGroups = {

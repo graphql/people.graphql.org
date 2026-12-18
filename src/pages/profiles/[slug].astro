@@ -7,6 +7,7 @@ import Layout from "../../layouts/Layout.astro";
 import {
   people,
   localsForPerson,
+  latestSpeakerBio,
   memberships,
   pageFor,
   hrefFor,
@@ -54,7 +55,7 @@ const talks = Array.from(talkGroups.values(), (events) => ({
     b.latestDate.localeCompare(a.latestDate),
 );
 const interests = [...new Set(appearances.flatMap((m) => m.interests ?? []))];
-const bio = appearances.find((m) => m.about);
+const bio = latestSpeakerBio(appearances);
 const anchor = person.githubUsername ?? slug;
 const cardImage = appearances.findLast((m) => m.image)?.image;
 const profileUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -193,7 +194,7 @@ const profileLinks = [
               <span class={styles.quoteMark} aria-hidden="true">”</span>
             </blockquote>
             <figcaption class={styles.bioAttribution}>
-              <em>— taken from {person.name.trim().split(/\s+/)[0]}'s GraphQLConf{bio.aboutYear ? ` ${bio.aboutYear}` : ""} speaker profile</em>
+              <em>— taken from {person.bioCreditName ?? person.name.trim().split(/\s+/)[0]}'s {bio.source} speaker profile</em>
             </figcaption>
           </figure>
         )}
@@ -342,7 +343,7 @@ const profileLinks = [
                 <a
                   id={appearance.talk.id !== talk.id ? `talk-${appearance.talk.id}` : undefined}
                   class={styles.event}
-                  href={`${hrefFor(appearance.page.startsWith("speakers/graphqlday-") ? "speakers/graphqlday" : appearance.page)}#${anchor}`}
+                  href={`${hrefFor(appearance.page.startsWith("speakers/graphqlday-") ? pageFor(appearance.page).parent : appearance.page)}#${anchor}`}
                 >
                   {events.length > 1
                     ? pageFor(appearance.page).title.replace(/^GraphQLConf /, "GraphQL Conf ")

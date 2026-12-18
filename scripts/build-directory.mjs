@@ -384,7 +384,7 @@ function graphQLDayGroupId(session, appearanceId) {
   return graphQLDayTalkIds.get(key);
 }
 
-pages.push(graphQLDayPage);
+const graphQLDayYears = new Set();
 for (const conference of (await readdir(path.join(root, talksDir))).sort()) {
   if (!conference.startsWith("graphqlday-")) continue;
   const folder = `${talksDir}/${conference}`;
@@ -392,8 +392,10 @@ for (const conference of (await readdir(path.join(root, talksDir))).sort()) {
     const year = file.match(/^schedule-(\d{4})\.json$/)?.[1];
     if (!year) continue;
     const schedule = await read(`${folder}/${file}`);
+    const bios = schedule.bios ?? {};
     const page = conferencePage(conference, schedule.name, year);
-    page.parent = graphQLDayPage.slug;
+    graphQLDayYears.add(year);
+    page.parent = graphQLDayPage(year).slug;
     pages.push(page);
     for (const session of schedule.sessions) {
       const media = talkMedia(session, { keepDescription: true });
@@ -405,12 +407,13 @@ for (const conference of (await readdir(path.join(root, talksDir))).sort()) {
           throw new Error(`Unknown speaker "${person}" in ${folder}/${file}`);
         join(person, page.slug, {
           label: page.title,
+          ...(bios[person]?.trim() ? { about: bios[person].trim() } : {}),
           talk: {
             title: session.name,
             date: session.event_start.slice(0, 10),
             id,
             groupId,
-            url: new URL(`talks/${session.id}/`, schedule.url).href,
+            url: session.url ?? new URL(`talks/${session.id}/`, schedule.url).href,
             ...media,
           },
         });
@@ -418,6 +421,8 @@ for (const conference of (await readdir(path.join(root, talksDir))).sort()) {
     }
   }
 }
+pages.push(...[...graphQLDayYears].sort().reverse().map(graphQLDayPage));
+
 // Apply editorial choices to complete automatic groups, regardless of import order.
 const groupByAppearance = new Map();
 for (const { talk } of memberships) {

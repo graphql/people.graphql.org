@@ -2,6 +2,7 @@ import localGroups from "../content/locals/groups.json" with { type: "json" };
 import raw from "../data/directory.json" with { type: "json" };
 export interface Person {
   name: string;
+  bioCreditName?: string;
   githubUsername?: string;
   avatarUrl?: string;
   location?: string;
@@ -81,6 +82,33 @@ const data = raw as {
 export const pages = data.pages;
 export const people = data.people;
 export const memberships = data.memberships;
+// A GraphQLConf bio can be reused on talks from other years. Date it by
+// the conference it came from, not the talk it happens to be attached to.
+const conferenceDates = new Map<string, string>();
+for (const { page, talk } of memberships) {
+  if (!talk || !page.startsWith("speakers/graphqlconf-")) continue;
+  const start = conferenceDates.get(page);
+  if (!start || talk.date < start) conferenceDates.set(page, talk.date);
+}
+
+export function latestSpeakerBio(appearances: Membership[]) {
+  let latest: { about: string; source: string; date: string } | undefined;
+  for (const { about, aboutYear, label, talk } of appearances) {
+    if (!about || !talk) continue;
+    const date = aboutYear
+      ? conferenceDates.get(`speakers/graphqlconf-${aboutYear}`) ?? String(aboutYear)
+      : talk.date;
+    if (!latest || date > latest.date) {
+      latest = {
+        about,
+        source: aboutYear ? `GraphQLConf ${aboutYear}` : label,
+        date,
+      };
+    }
+  }
+  return latest;
+}
+
 export const locals = localGroups;
 export const localsForPerson = (slug: string) =>
   locals.filter((local) =>
